@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment se calcule un paiement hypothécaire au Canada · Calculs futés</title>
+<meta name="description" content="Pourquoi les hypothèques canadiennes se calculent avec un intérêt composé semestriel, l'effet du taux, de l'amortissement et de la fréquence des paiements, avec exemples chiffrés.">
+<link rel="canonical" href="https://calculefute25.github.io/calculs-futes/hypotheque-canada.html">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="top"><a href="./">Calculs futés</a></div>
+<article>
+<h1>Comment se calcule un paiement hypothécaire au Canada</h1>
+<p class="lede">Trois chiffres décident de votre paiement : le montant emprunté, le taux et la durée d'amortissement. Au Canada, une quatrième règle s'ajoute : la façon de composer l'intérêt.</p>
+
+<div class="cta"><p>Faites le calcul avec vos propres chiffres.</p><a class="go" href="./#hypotheque">Ouvrir la calculatrice</a></div>
+
+<h2>La particularité canadienne : l'intérêt composé deux fois par an</h2>
+<p>Pour les prêts hypothécaires à taux fixe, la Loi sur l'intérêt exige que le taux soit exprimé selon une composition annuelle ou semestrielle. En pratique, les prêteurs canadiens annoncent un taux composé semestriellement. Le taux réellement appliqué à chaque paiement mensuel est donc un peu plus bas que le taux annoncé divisé par 12.</p>
+<p>Concrètement, pour un taux affiché de 4,79 %, le taux mensuel équivalent se calcule ainsi : (1 + 0,0479 ÷ 2)<sup>2/12</sup> − 1, soit environ 0,3953 % par mois, plutôt que 0,3992 %. La différence paraît minime, mais elle compte sur 25 ans. Les calculatrices américaines, qui composent mensuellement, surestiment donc légèrement le paiement d'une hypothèque canadienne.</p>
+
+<h2>L'effet de l'amortissement</h2>
+<p>Allonger l'amortissement baisse le paiement, mais augmente fortement les intérêts payés au total. Exemple avec un prêt de 450 000 $ à 4,79 % :</p>
+<div class="scroll"><table>
+<thead><tr><th>Amortissement</th><th class="n">Paiement mensuel</th><th class="n">Intérêts totaux</th></tr></thead>
+<tbody id="t-amort"></tbody>
+</table></div>
+<p>Ces chiffres sont calculés en direct par la même formule que la calculatrice.</p>
+
+<h2>Mensuel, aux deux semaines ou « accéléré » ?</h2>
+<p>Payer aux deux semaines divise simplement le paiement annuel en 26 versements : le coût total change peu. Le paiement <em>accéléré</em> aux deux semaines est différent : il correspond à la moitié du paiement mensuel, versée 26 fois par année. Cela revient à faire 13 paiements mensuels par année au lieu de 12, ce qui réduit la durée du prêt de plusieurs années. Demandez à votre prêteur lequel des deux il propose.</p>
+
+<h2>Ce que le paiement ne comprend pas</h2>
+<p>Le calcul ne tient compte ni des taxes foncières, ni de l'assurance habitation, ni de la prime d'assurance prêt hypothécaire. Celle-ci est généralement exigée quand la mise de fonds est inférieure à 20 % du prix, et elle est souvent ajoutée au montant du prêt. Pensez aussi au test de résistance : les prêteurs vérifient que vous pourriez payer à un taux plus élevé que celui offert.</p>
+
+<aside data-offres="hypotheque" hidden></aside>
+<aside data-soutien hidden></aside>
+</article>
+<footer><div><a href="./">Calculatrices</a> · <a href="confidentialite.html">Confidentialité</a> · Information générale, pas un conseil financier.</div></footer>
+<script>
+{
+const f=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+const P=450000,r=.0479,i=Math.pow(1+r/2,1/6)-1;
+document.getElementById('t-amort').innerHTML=[15,20,25,30].map(y=>{const n=y*12,p=P*i/(1-Math.pow(1+i,-n));return `<tr><td>${y} ans</td><td class="n">${f.format(p)}</td><td class="n">${f.format(p*n-P)}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>

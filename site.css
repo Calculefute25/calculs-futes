@@ -1,0 +1,27 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6168,#9aa8aa);--teal:light-dark(#0b5d63,#4fb3ba);--soft:light-dark(#e4efef,#163033);--rule:light-dark(#d9dcdf,#2a3537)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.top{border-bottom:1px solid var(--rule);padding:14px max(5vw,16px)}
+.top a{font-family:"Libre Caslon Text",Georgia,serif;font-size:20px;color:var(--ink);text-decoration:none}
+article{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.1;margin:0 0 12px}
+h2{font-size:26px;line-height:1.2;margin:40px 0 8px}
+.lede{font-size:19px;color:var(--mute);margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--soft);border-radius:8px;padding:18px 20px;margin:32px 0}
+.cta p{margin:0}
+.cf-btn,.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--teal);color:var(--bg);font-weight:600;text-decoration:none}
+[data-soutien]{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:18px 20px;margin-top:28px;border:1px solid var(--rule);border-radius:8px}[data-soutien] p{margin:0}
+[data-offres] h3{font-size:16px;margin:24px 0 8px}
+.cf-offre{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;margin-bottom:8px;color:var(--ink);text-decoration:none}
+.cf-offre span{color:var(--mute);font-size:14px}.cf-mention{font-size:12px;color:var(--mute)}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+footer div{max-width:720px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}th{white-space:normal}}

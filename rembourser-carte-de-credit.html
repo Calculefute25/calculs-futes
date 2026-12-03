@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rembourser une carte de crédit plus vite · Calculs futés</title>
+<meta name="description" content="Combien de temps pour rembourser une carte de crédit à 19,99 % ? Le piège du paiement minimum, les méthodes avalanche et boule de neige, avec exemples calculés.">
+<link rel="canonical" href="https://calculefute25.github.io/calculs-futes/rembourser-carte-de-credit.html">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="top"><a href="./">Calculs futés</a></div>
+<article>
+<h1>Rembourser une carte de crédit plus vite</h1>
+<p class="lede">Avec un taux autour de 20 %, une dette de carte de crédit coûte cher chaque mois. Le facteur qui change tout, c'est le montant que vous payez au-dessus des intérêts.</p>
+
+<div class="cta"><p>Voyez quand votre dette sera remboursée.</p><a class="go" href="./#dette">Ouvrir la calculatrice</a></div>
+
+<h2>Combien de temps, selon le paiement</h2>
+<p>Exemple : un solde de 8 000 $ à 19,99 %, sans nouvel achat.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">Paiement mensuel</th><th class="n">Durée</th><th class="n">Intérêts payés</th></tr></thead>
+<tbody id="t-dette"></tbody>
+</table></div>
+<p>À environ 133 $ par mois, le paiement couvre à peine les intérêts : la dette ne baisse presque pas. Chaque dollar ajouté au-dessus de ce seuil va directement au capital.</p>
+
+<h2>Le piège du paiement minimum</h2>
+<p>Le paiement minimum est calculé pour garder le compte en règle, pas pour rembourser rapidement. Comme il diminue avec le solde, il peut étirer le remboursement sur de nombreuses années. Fixez plutôt un montant mensuel constant, et gardez-le même quand le minimum baisse.</p>
+
+<h2>Plusieurs dettes : avalanche ou boule de neige</h2>
+<p><b>Méthode avalanche :</b> payez le minimum partout, et mettez tout le surplus sur la dette au taux le plus élevé. C'est la méthode qui coûte le moins d'intérêts.</p>
+<p><b>Méthode boule de neige :</b> mettez le surplus sur la plus petite dette d'abord. Vous payez un peu plus d'intérêts, mais les petites victoires rapides aident beaucoup de gens à persévérer.</p>
+
+<h2>D'autres leviers</h2>
+<p>Un transfert de solde à taux promotionnel ou un prêt de consolidation à taux plus bas peuvent réduire le coût, à condition de ne pas recommencer à utiliser la carte. Lisez les frais de transfert et le taux après la promotion. Si la situation est difficile, un conseiller budgétaire d'un organisme sans but lucratif peut vous aider gratuitement ou à faible coût.</p>
+
+<aside data-offres="dette" hidden></aside>
+<aside data-soutien hidden></aside>
+</article>
+<footer><div><a href="./">Calculatrices</a> · <a href="confidentialite.html">Confidentialité</a> · Information générale, pas un conseil financier.</div></footer>
+<script>
+{
+const f=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+const B=8000,i=.1999/12;
+const dur=m=>{const y=Math.floor(m/12),r=m%12;return [y?y+(y>1?' ans':' an'):'',r?r+' mois':''].filter(Boolean).join(' ')};
+document.getElementById('t-dette').innerHTML=[150,200,250,400,600].map(M=>{let b=B,m=0,t=0;while(b>.005&&m<1200){const x=b*i;t+=x;b+=x-M;m++}return `<tr><td class="n">${f.format(M)}</td><td class="n">${dur(m)}</td><td class="n">${f.format(t)}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>

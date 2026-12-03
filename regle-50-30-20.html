@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La règle 50/30/20 expliquée simplement · Calculs futés</title>
+<meta name="description" content="La règle budgétaire 50/30/20 : 50 % besoins, 30 % envies, 20 % épargne. Comment la calculer sur votre revenu net, quoi classer où, et comment l'adapter.">
+<link rel="canonical" href="https://calculefute25.github.io/calculs-futes/regle-50-30-20.html">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="top"><a href="./">Calculs futés</a></div>
+<article>
+<h1>La règle 50/30/20 expliquée simplement</h1>
+<p class="lede">Une façon simple de répartir votre revenu net sans tenir de budget détaillé : la moitié pour les besoins, 30 % pour les envies, 20 % pour l'avenir.</p>
+
+<div class="cta"><p>Comparez vos dépenses à la règle.</p><a class="go" href="./#budget">Ouvrir la calculatrice</a></div>
+
+<h2>D'où vient la règle</h2>
+<p>Elle a été popularisée par Elizabeth Warren et Amelia Warren Tyagi dans leur livre <em>All Your Worth</em>, paru en 2005. L'idée : trois grandes enveloppes plutôt qu'une dizaine de catégories, pour un budget qu'on arrive vraiment à suivre.</p>
+
+<h2>Les trois enveloppes</h2>
+<p><b>50 % : les besoins.</b> Ce que vous devez payer même en période difficile : loyer ou hypothèque, électricité, épicerie de base, transport pour le travail, assurances, paiements minimums des dettes.</p>
+<p><b>30 % : les envies.</b> Ce qui améliore la vie sans être indispensable : restaurants, sorties, abonnements, voyages, vêtements au-delà du nécessaire.</p>
+<p><b>20 % : l'épargne et les dettes.</b> Fonds d'urgence, REER, CELI, et tout paiement de dette au-delà du minimum.</p>
+
+<h2>Exemple</h2>
+<div class="scroll"><table>
+<thead><tr><th>Revenu net mensuel</th><th class="n">Besoins 50 %</th><th class="n">Envies 30 %</th><th class="n">Épargne 20 %</th></tr></thead>
+<tbody id="t-budget"></tbody>
+</table></div>
+
+<h2>Quand l'adapter</h2>
+<p>Dans les villes où le logement coûte cher, les besoins dépassent souvent 50 %. Ce n'est pas un échec : réduisez d'abord les envies pour protéger l'épargne, quitte à viser 60/20/20. À l'inverse, si vos besoins sont bas, augmentez la part d'épargne. La règle est un point de départ, pas une obligation.</p>
+
+<aside data-offres="budget" hidden></aside>
+<aside data-soutien hidden></aside>
+</article>
+<footer><div><a href="./">Calculatrices</a> · <a href="confidentialite.html">Confidentialité</a> · Information générale, pas un conseil financier.</div></footer>
+<script>
+{
+const f=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+document.getElementById('t-budget').innerHTML=[3000,4200,6000].map(I=>`<tr><td>${f.format(I)}</td><td class="n">${f.format(I*.5)}</td><td class="n">${f.format(I*.3)}</td><td class="n">${f.format(I*.2)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
