@@ -51,6 +51,11 @@ const months=id=>{const v=num(id),u=$(id+'u');return Math.max(1,Math.round(u&&u.
 const balance=(P,i,pay,N,f)=>{const pts=[P];let b=P;for(let k=1;k<=N;k++){b=Math.max(0,b*(1+i)-pay);if(k%f===0||k===N)pts.push(b)}return pts};
 const balAt=(P,i,pay,k)=>{let b=P;for(let j=0;j<k;j++)b=Math.max(0,b*(1+i)-pay);return b};
 const pl=(n,fr,en)=>EN?`${n} ${en}${n>1?'s':''}`:`${n} ${fr}`;
+/* Tableau d'amortissement annuel : [année, capital, intérêts, solde] */
+const amort=(P,i,pay,N,f)=>{const rows=[];let b=P,ip=0,cp=0;for(let k=1;k<=N;k++){const it=b*i,pr=Math.min(b,pay-it);ip+=it;cp+=pr;b=Math.max(0,b-pr);if(k%f===0||k===N){rows.push([Math.ceil(k/f),cp,ip,b]);ip=0;cp=0}}return rows};
+let MET=null,ROWS=null;/* indicateurs (comparaison) et lignes d'amortissement de la calculatrice courante */
+function showAmort(){const box=$('amort');if(!box||!ROWS)return;
+  box.querySelector('tbody').innerHTML=ROWS.map(([y,c,it,b])=>`<tr><td>${y}</td><td class="n">${m0.format(c)}</td><td class="n">${m0.format(it)}</td><td class="n">${m0.format(b)}</td></tr>`).join('')}
 
 /* Taux de taxe de vente vérifiés auprès de l'ARC (canada.ca), décembre 2026 */
 const PROV=[
@@ -72,6 +77,8 @@ hypotheque(){
   $('stats').innerHTML=stat(m0.format(bt),T(`solde à la fin du terme (${tl})`,`balance at end of term (${tl})`))+stat(m0.format(it),T('intérêts payés pendant le terme','interest paid during the term'))+stat(m0.format(tot-P),T('intérêts sur tout l’amortissement','interest over the full amortization'))+stat(m0.format(pay*f/12),T('équivalent par mois','monthly equivalent'));
   const pts=balance(P,i,pay,n,f);
   area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
+  ROWS=amort(P,i,pay,n,f);
+  MET=[[$('h-lab').textContent,pay,m2],[T('Solde à la fin du terme','Balance at end of term'),bt,m0],[T('Intérêts pendant le terme','Interest during the term'),it,m0],[T('Intérêts sur tout l’amortissement','Interest over the amortization'),tot-P,m0]];
 },
 epargne(){
   const P=num('e-p'),Cm=num('e-c'),r=num('e-r')/100,M=months('e-y'),i=r/12;
@@ -134,6 +141,8 @@ auto(){
   $('stats').innerHTML=stat(m0.format(L),T('montant financé','amount financed'))+stat(m0.format(pay*N-L),T('intérêts payés','interest paid'))+stat(m0.format(pay*N+D+Tr),T('coût total du véhicule','total cost of the vehicle'));
   const pts=balance(L,i,pay,N,f);
   area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
+  ROWS=amort(L,i,pay,N,f);
+  MET=[[$('cap').textContent,pay,m2],[T('Montant financé','Amount financed'),L,m0],[T('Intérêts payés','Interest paid'),pay*N-L,m0],[T('Coût total du véhicule','Total cost of the vehicle'),pay*N+D+Tr,m0]];
 },
 celi(){
   const A=num('c-a'),tn=Math.min(99,num('c-n'))/100,tr=Math.min(99,num('c-r'))/100,g=num('c-g')/100,y=Math.round(num('c-y'));
@@ -145,16 +154,43 @@ celi(){
   $('rows').innerHTML=bars([[T('REER, après impôt au retrait','RRSP, after tax at withdrawal'),m0.format(rrsp),rrsp/mx*100],[T('CELI, retrait libre d’impôt','TFSA, tax-free withdrawal'),m0.format(tfsa),tfsa/mx*100]]);
 }};
 
-const k=document.body.dataset.calc,run=C[k];
-if(run){
-  const KEY='cf-'+k+(EN?'-en':'-fr');let saved={};
-  try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const k=document.body.dataset.calc,run0=C[k];
+if(run0){
+  const KEY='cf-'+k+(EN?'-en':'-fr'),KA=KEY+'-A';let saved={},A=null;
+  const store=(key,v)=>{try{v==null?localStorage.removeItem(key):localStorage.setItem(key,JSON.stringify(v))}catch(e){}};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{};A=JSON.parse(localStorage.getItem(KA))}catch(e){}
   const tp=$('t-p');if(tp&&!tp.options.length){tp.innerHTML=PROV.map(p=>`<option value="${p[0]}">${EN?p[2]:p[1]}</option>`).join('');tp.value='ON'}
-  for(const el of document.querySelectorAll('form input,form select')){
-    if(saved[el.id]!=null)el.value=saved[el.id];
-    el.addEventListener('input',()=>{run();saved[el.id]=el.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
-  }
+  const fields=[...document.querySelectorAll('form input,form select')];
+  const defs={};for(const el of fields)defs[el.id]=el.value;
+  const qs=new URLSearchParams(location.search),fromLink=fields.some(el=>qs.has(el.id));
+  for(const el of fields){const v=fromLink?qs.get(el.id):saved[el.id];if(v!=null)el.value=v}
+  const out=document.querySelector('.out');
+  /* Barre d'outils : partager, imprimer, réinitialiser (+ comparer pour l'hypothèque et le prêt auto) */
+  const cmp=k==='hypotheque'||k==='auto';
+  const bar=document.createElement('div');bar.className='toolbar';
+  bar.innerHTML=`<button type="button" data-a="share">${T('Partager ce calcul','Share this calculation')}</button><button type="button" data-a="print">${T('Imprimer / PDF','Print / PDF')}</button><button type="button" data-a="reset">${T('Réinitialiser','Reset')}</button>`+(cmp?`<button type="button" data-a="keep">${T('Mémoriser comme scénario A','Save as scenario A')}</button>`:'')+`<span class="msg" role="status" aria-live="polite"></span>`;
+  out.appendChild(bar);
+  let cmpBox=null;
+  if(cmp){cmpBox=document.createElement('div');cmpBox.id='cmp';cmpBox.hidden=true;out.appendChild(cmpBox);
+    const am=document.createElement('details');am.id='amort';am.innerHTML=`<summary>${T('Tableau d’amortissement année par année','Year-by-year amortization table')}</summary><div class="scroll"><table><thead><tr><th>${T('Année','Year')}</th><th class="n">${T('Capital remboursé','Principal paid')}</th><th class="n">${T('Intérêts','Interest')}</th><th class="n">${T('Solde','Balance')}</th></tr></thead><tbody></tbody></table></div>`;out.appendChild(am)}
+  const say=t=>{const m=bar.querySelector('.msg');m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>m.textContent='',4000)};
+  const label=el=>(el.closest('label')?.childNodes[0]?.textContent||el.id).trim();
+  const showVal=el=>{if(el.tagName==='SELECT')return el.options[el.selectedIndex]?.text;const nx=el.nextElementSibling,v=nf.format(+el.value||0);return v+(nx?.tagName==='SPAN'?' '+nx.textContent:nx?.classList.contains('u')?' '+nx.options[nx.selectedIndex].text:'')};
+  function drawCmp(){if(!cmpBox)return;if(!A||!MET){cmpBox.hidden=true;return}
+    cmpBox.hidden=false;
+    const rows=MET.map(([l,v,f],j)=>{const a=A.met[j]?.[1]??0,d=v-a;return `<tr><td>${l}</td><td class="n">${f.format(a)}</td><td class="n">${f.format(v)}</td><td class="n ${d>0.5?'up':d<-0.5?'down':''}">${d>0?'+':''}${f.format(d)}</td></tr>`}).join('');
+    cmpBox.innerHTML=`<h3>${T('Comparaison','Comparison')}</h3><p class="cap">${T('Scénario A','Scenario A')} : ${A.desc}</p><div class="scroll"><table><thead><tr><th></th><th class="n">${T('Scénario A','Scenario A')}</th><th class="n">${T('Actuel','Current')}</th><th class="n">${T('Écart','Difference')}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="cap">${T('Modifiez les champs pour comparer avec le scénario A.','Change the fields to compare with scenario A.')} <button type="button" class="link" data-a="clear">${T('Effacer le scénario A','Clear scenario A')}</button></p>`}
+  const run=()=>{run0();showAmort();drawCmp()};
+  out.addEventListener('click',async e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+    if(a==='share'){const p=new URLSearchParams();for(const el of fields)p.set(el.id,el.value);const url=location.origin+location.pathname+'?'+p;
+      try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);say(T('Lien copié : collez-le où vous voulez.','Link copied: paste it anywhere.'))}catch(err){say(url)}}
+    if(a==='print'){try{window.print()}catch(err){}}
+    if(a==='reset'){for(const el of fields)el.value=defs[el.id];saved={};store(KEY,null);history.replaceState(null,'',location.pathname);run();say(T('Valeurs par défaut rétablies.','Defaults restored.'))}
+    if(a==='keep'){A={met:MET.map(r=>[r[0],r[1]]),desc:fields.filter(el=>!el.classList.contains('u')).map(el=>`${label(el)} ${showVal(el)}`).join(' · ')};store(KA,A);drawCmp();say(T('Scénario A mémorisé : modifiez les champs pour comparer.','Scenario A saved: change the fields to compare.'));cmpBox.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    if(a==='clear'){A=null;store(KA,null);drawCmp()}});
+  for(const el of fields)el.addEventListener('input',()=>{run();saved[el.id]=el.value;store(KEY,saved)});
   for(const f of document.querySelectorAll('form'))f.addEventListener('submit',e=>e.preventDefault());
+  addEventListener('beforeprint',()=>{const d=$('amort');if(d)d.open=true});
   run();
 }
 }
