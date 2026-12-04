@@ -45,6 +45,12 @@ function area(svgId,series,xMax){
 }
 const effRate=(r,f,comp)=>r?Math.pow(1+r/comp,comp/f)-1:0;
 const payment=(P,i,n)=>n?(i?P*i/(1-Math.pow(1+i,-n)):P/n):0;
+/* Durée saisie en années ou en mois (sélecteur id+'u') → nombre de mois */
+const months=id=>{const v=num(id),u=$(id+'u');return Math.max(1,Math.round(u&&u.value==='m'?v:v*12))};
+/* Solde d'un prêt : un point par année + le point final ; renvoie aussi le solde après k périodes */
+const balance=(P,i,pay,N,f)=>{const pts=[P];let b=P;for(let k=1;k<=N;k++){b=Math.max(0,b*(1+i)-pay);if(k%f===0||k===N)pts.push(b)}return pts};
+const balAt=(P,i,pay,k)=>{let b=P;for(let j=0;j<k;j++)b=Math.max(0,b*(1+i)-pay);return b};
+const pl=(n,fr,en)=>EN?`${n} ${en}${n>1?'s':''}`:`${n} ${fr}`;
 
 /* Taux de taxe de vente vérifiés auprès de l'ARC (canada.ca), décembre 2026 */
 const PROV=[
@@ -57,25 +63,30 @@ const PROV=[
 
 const C={
 hypotheque(){
-  const P=num('h-p'),r=num('h-r')/100,y=Math.max(1,num('h-y')),f=+$('h-f').value;
-  const i=effRate(r,f,2),n=Math.round(y*f),pay=payment(P,i,n);
+  const P=num('h-p'),r=num('h-r')/100,M=months('h-y'),f=+$('h-f').value,tm=Math.min(+$('h-t').value*12,M);
+  const i=effRate(r,f,2),n=Math.max(1,Math.round(M/12*f)),pay=payment(P,i,n);
   $('h-lab').textContent={12:T('Paiement mensuel','Monthly payment'),26:T('Paiement aux deux semaines','Bi-weekly payment'),52:T('Paiement hebdomadaire','Weekly payment')}[f];
   $('out').textContent=m2.format(pay||0);
-  const tot=pay*n;
-  $('stats').innerHTML=stat(m0.format(tot-P),T('intérêts payés au total','total interest paid'))+stat(m0.format(tot),T('total remboursé','total repaid'))+stat(m0.format(pay*f/12),T('équivalent par mois','monthly equivalent'));
-  const pts=[];let b=P;for(let k=0;k<=y;k++){pts.push(Math.max(0,b));for(let j=0;j<f;j++)b=b*(1+i)-pay}
-  area('fig',[{pts,fill:'var(--teal)'}],y);
+  const tot=pay*n,kt=Math.round(tm/12*f),bt=balAt(P,i,pay,kt),it=pay*kt-(P-bt),ty=tm/12;
+  const tl=Number.isInteger(ty)?pl(ty,'ans','year').replace(/^1 ans$/,'1 an'):dur(tm);
+  $('stats').innerHTML=stat(m0.format(bt),T(`solde à la fin du terme (${tl})`,`balance at end of term (${tl})`))+stat(m0.format(it),T('intérêts payés pendant le terme','interest paid during the term'))+stat(m0.format(tot-P),T('intérêts sur tout l’amortissement','interest over the full amortization'))+stat(m0.format(pay*f/12),T('équivalent par mois','monthly equivalent'));
+  const pts=balance(P,i,pay,n,f);
+  area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
 },
 epargne(){
-  const P=num('e-p'),Cm=num('e-c'),r=num('e-r')/100,y=Math.max(1,Math.round(num('e-y'))),i=r/12;
+  const P=num('e-p'),Cm=num('e-c'),r=num('e-r')/100,M=months('e-y'),i=r/12;
   let v=P,dep=P;const pv=[P],pd=[P];
-  for(let m=1;m<=y*12;m++){v=v*(1+i)+Cm;dep+=Cm;if(m%12===0){pv.push(v);pd.push(dep)}}
+  for(let m=1;m<=M;m++){v=v*(1+i)+Cm;dep+=Cm;if(m%12===0||m===M){pv.push(v);pd.push(dep)}}
+  const y=pv.length-1;
   $('out').textContent=m0.format(v);
   $('stats').innerHTML=stat(m0.format(dep),T('versé par vous','paid in by you'))+stat(m0.format(v-dep),T('intérêts gagnés','interest earned'))+stat(v?Math.round((v-dep)/v*100)+(EN?'%':' %'):'—',T('part due aux intérêts','share from interest'));
   area('fig',[{pts:pd,fill:'var(--soft)',stroke:'var(--teal)'},{pts:pv,fill:'var(--teal)'}],y);
 },
 dette(){
-  const B=num('d-b'),i=num('d-r')/100/12,M=num('d-m');
+  const B=num('d-b'),i=num('d-r')/100/12,M=num('d-m'),tg=Math.max(1,Math.round(num('d-t')));
+  const need=payment(B,i,tg);
+  $('need').textContent=B?m2.format(need):'—';
+  $('needlab').textContent=T(`par mois pour rembourser en ${dur(tg)}`,`per month to pay it off in ${dur(tg)}`);
   if(!B){$('out').textContent=T('0 mois','0 months');$('stats').innerHTML='';$('fig').innerHTML='';return}
   if(M<=B*i){$('out').innerHTML=`<span class="warn">${T('jamais','never')}</span>`;
     $('stats').innerHTML=stat(m2.format(B*i),T('intérêts chaque mois','interest each month'))+stat(m2.format(B*i+1),T('paiement minimum pour avancer','minimum payment to make progress'));$('fig').innerHTML='';return}
@@ -83,7 +94,7 @@ dette(){
   while(b>0.005&&m<1200){const it=b*i;int+=it;b=b+it-M;m++;if(m%12===0)pts.push(Math.max(0,b))}
   if(m%12)pts.push(0);
   $('out').textContent=dur(m);
-  $('stats').innerHTML=stat(m0.format(int),T('intérêts payés','interest paid'))+stat(m0.format(B+int),T('total remboursé','total repaid'))+stat(m2.format(payment(B,i,24)),T('par mois pour finir en 2 ans','per month to finish in 2 years'));
+  $('stats').innerHTML=stat(m0.format(int),T('intérêts payés','interest paid'))+stat(m0.format(B+int),T('total remboursé','total repaid'))+stat(m0.format(need*tg-B),T(`intérêts si remboursé en ${dur(tg)}`,`interest if paid off in ${dur(tg)}`));
   area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
 },
 budget(){
@@ -116,13 +127,13 @@ taxes(){
   $('tbl').innerHTML=[[T('Montant avant taxes','Amount before tax'),base],...parts,[T('Total des taxes','Total tax')+' ('+pc(rate)+')',total-base],[T('Total','Total'),total]].map(([l,v],k,arr)=>`<tr${k===arr.length-1?' style="font-weight:600"':''}><td>${l}</td><td class="n">${m2.format(v)}</td></tr>`).join('');
 },
 auto(){
-  const P=num('a-p'),D=num('a-d'),Tr=num('a-t'),r=num('a-r')/100,n=+$('a-n').value,f=+$('a-f').value;
+  const P=num('a-p'),D=num('a-d'),Tr=num('a-t'),r=num('a-r')/100,n=Math.min(120,Math.max(1,Math.round(num('a-n')))),f=+$('a-f').value;
   const L=Math.max(0,P-D-Tr),i=effRate(r,f,12),N=Math.round(n/12*f),pay=payment(L,i,N);
   $('cap').textContent={12:T('Paiement mensuel','Monthly payment'),26:T('Paiement aux deux semaines','Bi-weekly payment'),52:T('Paiement hebdomadaire','Weekly payment')}[f];
   $('out').textContent=m2.format(pay||0);
   $('stats').innerHTML=stat(m0.format(L),T('montant financé','amount financed'))+stat(m0.format(pay*N-L),T('intérêts payés','interest paid'))+stat(m0.format(pay*N+D+Tr),T('coût total du véhicule','total cost of the vehicle'));
-  const y=n/12,pts=[];let b=L;for(let k=0;k<=y;k++){pts.push(Math.max(0,b));for(let j=0;j<f;j++)b=b*(1+i)-pay}
-  area('fig',[{pts,fill:'var(--teal)'}],y);
+  const pts=balance(L,i,pay,N,f);
+  area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
 },
 celi(){
   const A=num('c-a'),tn=Math.min(99,num('c-n'))/100,tr=Math.min(99,num('c-r'))/100,g=num('c-g')/100,y=Math.round(num('c-y'));

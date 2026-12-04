@@ -23,6 +23,8 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500}
 .in input,.in select{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:11px 12px;min-height:44px;outline:none;width:100%}
 .in select option{color:#14161a}
 .in span{padding:0 12px;color:var(--mute);white-space:nowrap}
+.in select.u{flex:none;width:auto;min-width:96px;border-left:1px solid var(--rule);color:var(--mute)}
+.need{font-size:28px;font-weight:600;color:var(--teal);white-space:nowrap}
 .big{font-size:clamp(38px,6.5vw,62px);line-height:1.05;color:var(--teal);margin:4px 0 6px}
 .cap{color:var(--mute);font-size:14px;margin:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 24px;margin:20px 0;padding:16px 0;border-block:1px solid var(--rule)}
