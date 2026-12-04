@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 50/30/20 rule, simply explained · Calculs futés</title>
+<meta name="description" content="The 50/30/20 budgeting rule: 50% needs, 30% wants, 20% savings. How to apply it to your take-home pay, what goes where, and how to adapt it.">
+<link rel="canonical" href="https://calculefute25.github.io/calculs-futes/en/50-30-20-rule.html">
+<link rel="alternate" hreflang="fr-CA" href="https://calculefute25.github.io/calculs-futes/regle-50-30-20.html">
+<link rel="alternate" hreflang="en-CA" href="https://calculefute25.github.io/calculs-futes/en/50-30-20-rule.html">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="../config.js"></script>
+</head>
+<body>
+<div class="top"><a href="./">Calculs futés</a></div>
+<article>
+<h1>The 50/30/20 rule, simply explained</h1>
+<p class="lede">A simple way to split your take-home pay without a detailed budget: half for needs, 30% for wants, 20% for the future.</p>
+
+<div class="cta"><p>Compare your spending with the rule.</p><a class="go" href="./#budget">Open the calculator</a></div>
+
+<h2>Where the rule comes from</h2>
+<p>It was popularized by Elizabeth Warren and Amelia Warren Tyagi in their 2005 book <em>All Your Worth</em>. The idea: three broad envelopes instead of a dozen categories, for a budget you can actually stick to.</p>
+
+<h2>The three envelopes</h2>
+<p><b>50%: needs.</b> What you must pay even in hard times: rent or mortgage, electricity, basic groceries, transportation to work, insurance, minimum debt payments.</p>
+<p><b>30%: wants.</b> What makes life better without being essential: restaurants, outings, subscriptions, travel, clothing beyond the basics.</p>
+<p><b>20%: savings and debt.</b> Emergency fund, RRSP, TFSA, and any debt payment above the minimum.</p>
+
+<h2>Example</h2>
+<div class="scroll"><table>
+<thead><tr><th>Monthly take-home pay</th><th class="n">Needs 50%</th><th class="n">Wants 30%</th><th class="n">Savings 20%</th></tr></thead>
+<tbody id="t-budget"></tbody>
+</table></div>
+
+<h2>When to adapt it</h2>
+<p>In cities where housing is expensive, needs often go above 50%. That is not a failure: cut wants first to protect your savings, even if that means aiming for 60/20/20. If your needs are low, raise the savings share instead. The rule is a starting point, not a requirement.</p>
+
+<aside data-offres="budget" hidden></aside>
+<aside data-soutien hidden></aside>
+</article>
+<footer><div><a href="./">Calculators</a> · <a href="privacy.html">Privacy</a> · <a href="../regle-50-30-20.html" lang="fr" hreflang="fr">Français</a> · General information, not financial advice.</div></footer>
+<script>
+{
+const f=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+document.getElementById('t-budget').innerHTML=[3000,4200,6000].map(I=>`<tr><td>${f.format(I)}</td><td class="n">${f.format(I*.5)}</td><td class="n">${f.format(I*.3)}</td><td class="n">${f.format(I*.2)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

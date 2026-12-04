@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paying off a credit card faster · Calculs futés</title>
+<meta name="description" content="How long does it take to pay off a credit card at 19.99%? The minimum payment trap and the avalanche and snowball methods, with calculated examples.">
+<link rel="canonical" href="https://calculefute25.github.io/calculs-futes/en/pay-off-credit-card.html">
+<link rel="alternate" hreflang="fr-CA" href="https://calculefute25.github.io/calculs-futes/rembourser-carte-de-credit.html">
+<link rel="alternate" hreflang="en-CA" href="https://calculefute25.github.io/calculs-futes/en/pay-off-credit-card.html">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="../config.js"></script>
+</head>
+<body>
+<div class="top"><a href="./">Calculs futés</a></div>
+<article>
+<h1>Paying off a credit card faster</h1>
+<p class="lede">At a rate of around 20%, credit card debt is expensive every month. What changes everything is how much you pay above the interest.</p>
+
+<div class="cta"><p>See when your debt will be paid off.</p><a class="go" href="./#dette">Open the calculator</a></div>
+
+<h2>How long it takes, by payment</h2>
+<p>Example: an $8,000 balance at 19.99%, with no new purchases.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">Monthly payment</th><th class="n">Time</th><th class="n">Interest paid</th></tr></thead>
+<tbody id="t-dette"></tbody>
+</table></div>
+<p>At about $133 a month, the payment barely covers the interest, so the balance hardly moves. Every dollar above that threshold goes straight to the principal.</p>
+
+<h2>The minimum payment trap</h2>
+<p>The minimum payment is designed to keep the account in good standing, not to pay it off quickly. Because it shrinks as the balance shrinks, it can stretch repayment over many years. Set a fixed monthly amount instead, and keep paying it even when the minimum drops.</p>
+
+<h2>Several debts: avalanche or snowball</h2>
+<p><b>Avalanche method:</b> pay the minimum everywhere and put all extra money on the debt with the highest rate. It is the method that costs the least interest.</p>
+<p><b>Snowball method:</b> put the extra money on the smallest debt first. You pay a little more interest, but quick wins help many people stick with it.</p>
+
+<h2>Other levers</h2>
+<p>A promotional balance transfer or a lower-rate consolidation loan can cut the cost, as long as you stop using the card. Read the transfer fees and the rate after the promotion ends. If things are tight, a credit counsellor at a non-profit organization can help for free or at low cost.</p>
+
+<aside data-offres="dette" hidden></aside>
+<aside data-soutien hidden></aside>
+</article>
+<footer><div><a href="./">Calculators</a> · <a href="privacy.html">Privacy</a> · <a href="../rembourser-carte-de-credit.html" lang="fr" hreflang="fr">Français</a> · General information, not financial advice.</div></footer>
+<script>
+{
+const f=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+const B=8000,i=.1999/12;
+const dur=m=>{const y=Math.floor(m/12),r=m%12;return [y?y+(y>1?' years':' year'):'',r?r+(r>1?' months':' month'):''].filter(Boolean).join(' ')};
+document.getElementById('t-dette').innerHTML=[150,200,250,400,600].map(M=>{let b=B,m=0,t=0;while(b>.005&&m<1200){const x=b*i;t+=x;b+=x-M;m++}return `<tr><td class="n">${f.format(M)}</td><td class="n">${dur(m)}</td><td class="n">${f.format(t)}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>

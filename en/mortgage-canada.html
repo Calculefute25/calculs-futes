@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a mortgage payment is calculated in Canada · Calculs futés</title>
+<meta name="description" content="Why Canadian mortgages use semi-annual compounding, and how the rate, amortization and payment frequency change your payment, with worked examples.">
+<link rel="canonical" href="https://calculefute25.github.io/calculs-futes/en/mortgage-canada.html">
+<link rel="alternate" hreflang="fr-CA" href="https://calculefute25.github.io/calculs-futes/hypotheque-canada.html">
+<link rel="alternate" hreflang="en-CA" href="https://calculefute25.github.io/calculs-futes/en/mortgage-canada.html">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="../config.js"></script>
+</head>
+<body>
+<div class="top"><a href="./">Calculs futés</a></div>
+<article>
+<h1>How a mortgage payment is calculated in Canada</h1>
+<p class="lede">Three numbers set your payment: the amount borrowed, the interest rate and the amortization period. In Canada, a fourth rule matters too: how the interest is compounded.</p>
+
+<div class="cta"><p>Run the numbers with your own figures.</p><a class="go" href="./#hypotheque">Open the calculator</a></div>
+
+<h2>The Canadian twist: interest compounded twice a year</h2>
+<p>For fixed-rate mortgages, the Interest Act requires the rate to be stated with yearly or half-yearly compounding. In practice, Canadian lenders quote a rate compounded semi-annually. The rate actually applied to each monthly payment is therefore slightly lower than the quoted rate divided by 12.</p>
+<p>For example, with a posted rate of 4.79%, the equivalent monthly rate is (1 + 0.0479 ÷ 2)<sup>2/12</sup> − 1, or about 0.3953% per month, rather than 0.3992%. The gap looks tiny, but it adds up over 25 years. American calculators, which compound monthly, slightly overstate the payment on a Canadian mortgage.</p>
+
+<h2>The effect of amortization</h2>
+<p>A longer amortization lowers the payment but sharply increases the total interest paid. Example with a $450,000 loan at 4.79%:</p>
+<div class="scroll"><table>
+<thead><tr><th>Amortization</th><th class="n">Monthly payment</th><th class="n">Total interest</th></tr></thead>
+<tbody id="t-amort"></tbody>
+</table></div>
+<p>These figures are calculated live with the same formula as the calculator.</p>
+
+<h2>Monthly, bi-weekly or “accelerated”?</h2>
+<p>Paying every two weeks simply splits the yearly total into 26 payments, so the total cost barely changes. An <em>accelerated</em> bi-weekly payment is different: it is half of the monthly payment, made 26 times a year. That works out to 13 monthly payments a year instead of 12, which can take several years off the loan. Ask your lender which of the two it offers.</p>
+
+<h2>What the payment does not include</h2>
+<p>The calculation leaves out property taxes, home insurance and the mortgage default insurance premium. That insurance is generally required when the down payment is under 20% of the price, and it is often added to the loan amount. Keep the stress test in mind too: lenders check that you could still afford the payment at a higher rate than the one offered.</p>
+
+<aside data-offres="hypotheque" hidden></aside>
+<aside data-soutien hidden></aside>
+</article>
+<footer><div><a href="./">Calculators</a> · <a href="privacy.html">Privacy</a> · <a href="../hypotheque-canada.html" lang="fr" hreflang="fr">Français</a> · General information, not financial advice.</div></footer>
+<script>
+{
+const f=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+const P=450000,r=.0479,i=Math.pow(1+r/2,1/6)-1;
+document.getElementById('t-amort').innerHTML=[15,20,25,30].map(y=>{const n=y*12,p=P*i/(1-Math.pow(1+i,-n));return `<tr><td>${y} years</td><td class="n">${f.format(p)}</td><td class="n">${f.format(p*n-P)}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>
