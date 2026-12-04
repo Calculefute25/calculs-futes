@@ -3,282 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculs futés · Mortgage, savings, debt and budget calculators</title>
-<meta name="description" content="Free Canadian calculators: mortgage payment with semi-annual compounding, savings and compound interest, debt payoff and the 50/30/20 budget. No account, instant results.">
+<title>Calculs futés · Free Canadian money calculators (mortgage, sales tax, salary, budget)</title>
+<meta name="description" content="Eight free financial calculators for Canada: mortgage, savings, debt payoff, 50/30/20 budget, salary, sales tax, car loan, TFSA vs RRSP. No account needed.">
 <link rel="canonical" href="https://calculefute25.github.io/calculs-futes/en/">
 <link rel="alternate" hreflang="fr-CA" href="https://calculefute25.github.io/calculs-futes/">
 <link rel="alternate" hreflang="en-CA" href="https://calculefute25.github.io/calculs-futes/en/">
-<meta property="og:title" content="Calculs futés: your money numbers, made clear">
-<meta property="og:description" content="Mortgage, savings, debt, budget: four free calculators, no account needed.">
+<link rel="alternate" hreflang="x-default" href="https://calculefute25.github.io/calculs-futes/">
+<meta property="og:title" content="Calculs futés · Free Canadian money calculators (mortgage, sales tax, salary, budget)">
+<meta property="og:description" content="Eight free financial calculators for Canada: mortgage, savings, debt payoff, 50/30/20 budget, salary, sales tax, car loan, TFSA vs RRSP. No account needed.">
 <meta property="og:type" content="website">
-<script src="../config.js"></script>
-<style>
-.cf-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--teal);color:var(--bg);font-weight:600;text-decoration:none}
-.cf-btn:focus-visible,.cf-offre:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-[data-offres]{margin-top:24px}[data-offres] h3{font:600 15px Inter,sans-serif;margin:0 0 8px}
-.cf-offre{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;margin-bottom:8px;color:var(--ink);text-decoration:none}
-.cf-offre span{color:var(--mute);font-size:14px}.cf-mention{font-size:12px;color:var(--mute);margin:4px 0 0}
-[data-soutien]{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:18px 20px;margin-top:28px;background:var(--soft);border-radius:8px}[data-soutien] p{margin:0;max-width:60ch}
-[hidden]{display:none!important}
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:url" content="https://calculefute25.github.io/calculs-futes/en/">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calme, précis, comme une page de bulletin financier
-   IDEA: un bulletin de banque centrale qui fait vos calculs
-   PICTURE: le résultat en grand chiffre + un graphique réel qui suit vos saisies
-   COLOUR and TYPE: blanc, encre #14161a, sarcelle profonde #0b5d63 ; Libre Caslon + Inter
-   LAYOUT: titre en haut, entrées à gauche, résultat et graphique à droite (2/3) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6168,#9aa8aa);--teal:light-dark(#0b5d63,#4fb3ba);--soft:light-dark(#e4efef,#163033);--rule:light-dark(#d9dcdf,#2a3537);--field:light-dark(#f6f7f8,#121d1f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.scroll{overflow-x:auto}.scroll a{flex:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="../calc.css">
+<script src="../config.js"></script>
+<script>{const m={"hypotheque": "mortgage-calculator.html", "epargne": "savings-calculator.html", "dette": "debt-payoff-calculator.html", "budget": "budget-calculator.html"},k=location.hash.slice(1);if(m[k])location.replace(m[k])}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Calculs futés", "url": "https://calculefute25.github.io/calculs-futes/en/", "inLanguage": "en-CA"}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4682944392185718"
      crossorigin="anonymous"></script>
 </head>
 <body>
-
-<style>
-header{border-bottom:1px solid var(--rule);padding-bottom:0}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
-.lede{color:var(--mute);max-width:62ch;margin:0 0 20px}
-nav{display:flex;gap:4px}
-nav a{padding:12px 16px;min-height:44px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
-nav a[aria-current]{color:var(--teal);border-color:var(--teal)}
-nav a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
-</style>
-<header class="band" style="padding-bottom:0">
-  <div class="wrap">
-    <h1>Calculs futés: your money numbers, made clear</h1>
-    <p class="lede">Four free calculators. Everything is calculated in your browser: nothing is sent or stored anywhere else. <a href="../" lang="fr" hreflang="fr">Version française</a></p>
-    <nav class="scroll" id="tabs">
-      <a href="#hypotheque">Mortgage</a>
-      <a href="#epargne">Savings</a>
-      <a href="#dette">Debt payoff</a>
-      <a href="#budget">50/30/20 budget</a>
-    </nav>
-  </div>
-</header>
-
-<style>
-.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
-@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.tool .out{order:-1}}
-form{display:grid;gap:14px}
-label{display:grid;gap:4px;font-size:14px;font-weight:500}
-.in{display:flex;align-items:center;background:var(--field);border:1px solid var(--rule);border-radius:6px}
-.in:focus-within{outline:2px solid var(--teal);outline-offset:1px}
-.in input,.in select{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:11px 12px;min-height:44px;outline:none;width:100%}
-.in span{padding:0 12px;color:var(--mute);white-space:nowrap}
-.big{font-size:clamp(40px,7vw,64px);line-height:1;color:var(--teal);margin:4px 0 6px;white-space:nowrap}
-.cap{color:var(--mute);font-size:14px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 24px;margin:20px 0;padding:16px 0;border-block:1px solid var(--rule)}
-.stats div{display:grid}.stats b{font-size:20px;font-weight:600;white-space:nowrap}.stats small{color:var(--mute);font-size:13px}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.note{font-size:13px;color:var(--mute);margin-top:14px;max-width:70ch}
-.warn{color:#b3261e;font-weight:500}
-section[hidden]{display:none}
-.rows{display:grid;gap:14px;margin-top:20px}
-.row{display:grid;gap:4px}.row .t{display:flex;justify-content:space-between;gap:12px;font-weight:500}
-.bar{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
-</style>
+<header class="top"><a class="brand" href="./">Calculs futés</a><nav><a href="#calculators">All calculators</a><a href="../" lang="fr" hreflang="fr">Français</a></nav></header>
 <main class="band"><div class="wrap">
-
-<section id="v-hypotheque">
-  <div class="tool">
-    <form data-k="h">
-      <label>Loan amount<div class="in"><input id="h-p" type="number" inputmode="decimal" min="0" step="1000" value="450000"><span>$</span></div></label>
-      <label>Annual rate<div class="in"><input id="h-r" type="number" inputmode="decimal" min="0" step="0.05" value="4.79"><span>%</span></div></label>
-      <label>Amortization<div class="in"><input id="h-y" type="number" inputmode="numeric" min="1" max="40" value="25"><span>years</span></div></label>
-      <label>Payment frequency<div class="in"><select id="h-f"><option value="12">Monthly</option><option value="26">Every two weeks</option><option value="52">Weekly</option></select></div></label>
-    </form>
-    <div class="out">
-      <p class="cap" id="h-lab">Monthly payment</p>
-      <div class="big" id="h-out">—</div>
-      <div class="stats" id="h-stats"></div>
-      <div class="fig"><svg id="h-fig" role="img" aria-label="Remaining loan balance over the years"></svg></div>
-      <div class="key"><span><i style="background:var(--teal)"></i>Remaining balance</span></div>
-      <p class="note">Canadian method: interest compounded semi-annually, as the Interest Act provides for fixed-rate mortgages. Estimate only; excludes mortgage default insurance and property taxes. <a href="mortgage-canada.html">How the mortgage calculation works</a></p>
-      <div data-offres="hypotheque" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section id="v-epargne" hidden>
-  <div class="tool">
-    <form data-k="e">
-      <label>Starting amount<div class="in"><input id="e-p" type="number" inputmode="decimal" min="0" step="100" value="5000"><span>$</span></div></label>
-      <label>Monthly contribution<div class="in"><input id="e-c" type="number" inputmode="decimal" min="0" step="25" value="300"><span>$</span></div></label>
-      <label>Estimated annual return<div class="in"><input id="e-r" type="number" inputmode="decimal" min="0" step="0.1" value="5"><span>%</span></div></label>
-      <label>Duration<div class="in"><input id="e-y" type="number" inputmode="numeric" min="1" max="60" value="20"><span>years</span></div></label>
-    </form>
-    <div class="out">
-      <p class="cap" id="e-lab">Estimated value</p>
-      <div class="big" id="e-out">—</div>
-      <div class="stats" id="e-stats"></div>
-      <div class="fig"><svg id="e-fig" role="img" aria-label="Savings growth: contributions and interest"></svg></div>
-      <div class="key"><span><i style="background:var(--soft);border:1px solid var(--teal)"></i>Your contributions</span><span><i style="background:var(--teal)"></i>Interest earned</span></div>
-      <p class="note">Return compounded monthly and assumed constant. Real investments vary; this is not financial advice.</p>
-      <div data-offres="epargne" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section id="v-dette" hidden>
-  <div class="tool">
-    <form data-k="d">
-      <label>Debt balance<div class="in"><input id="d-b" type="number" inputmode="decimal" min="0" step="100" value="8000"><span>$</span></div></label>
-      <label>Annual rate<div class="in"><input id="d-r" type="number" inputmode="decimal" min="0" step="0.1" value="19.99"><span>%</span></div></label>
-      <label>Monthly payment<div class="in"><input id="d-m" type="number" inputmode="decimal" min="0" step="10" value="250"><span>$</span></div></label>
-    </form>
-    <div class="out">
-      <p class="cap">Debt paid off in</p>
-      <div class="big" id="d-out">—</div>
-      <div class="stats" id="d-stats"></div>
-      <div class="fig"><svg id="d-fig" role="img" aria-label="Debt balance month by month"></svg></div>
-      <div class="key"><span><i style="background:var(--teal)"></i>Remaining balance</span></div>
-      <p class="note">Assumes the rate stays fixed and no new purchases are added to the debt. <a href="pay-off-credit-card.html">Strategies to pay it off faster</a></p>
-      <div data-offres="dette" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section id="v-budget" hidden>
-  <div class="tool">
-    <form data-k="b">
-      <label>Monthly take-home pay<div class="in"><input id="b-i" type="number" inputmode="decimal" min="0" step="50" value="4200"><span>$</span></div></label>
-      <label>What you spend on needs<div class="in"><input id="b-n" type="number" inputmode="decimal" min="0" step="50" value="2400"><span>$</span></div></label>
-      <label>What you spend on wants<div class="in"><input id="b-w" type="number" inputmode="decimal" min="0" step="50" value="1000"><span>$</span></div></label>
-    </form>
-    <div class="out">
-      <p class="cap">Left for savings and debt</p>
-      <div class="big" id="b-out">—</div>
-      <p class="cap" id="b-msg"></p>
-      <div class="rows" id="b-rows"></div>
-      <p class="note">50/30/20 rule: 50% of take-home pay to needs (housing, groceries, transportation), 30% to wants, 20% to savings and paying down debt. A guideline, not a requirement. <a href="50-30-20-rule.html">All about the 50/30/20 rule</a></p>
-      <div data-offres="budget" hidden></div>
-    </div>
-  </div>
-</section>
-
+<h1>Calculs futés: your money numbers, made clear</h1>
+<p class="lede">Eight free calculators built for Canada. Everything is calculated in your browser: nothing is sent or stored anywhere else.</p>
+<h2 id="calculators">The calculators</h2><div class="grid"><a class="card" href="mortgage-calculator.html"><b>Mortgage</b><span>Payment by rate, amortization and frequency, Canadian method.</span></a><a class="card" href="savings-calculator.html"><b>Savings</b><span>What your savings grow into with compound interest.</span></a><a class="card" href="debt-payoff-calculator.html"><b>Debt payoff</b><span>When your credit card or loan will be paid off.</span></a><a class="card" href="budget-calculator.html"><b>50/30/20 budget</b><span>Your spending compared with the 50/30/20 rule.</span></a><a class="card" href="hourly-to-salary-calculator.html"><b>Hourly ↔ salary</b><span>Convert an hourly wage to an annual salary, and back.</span></a><a class="card" href="sales-tax-calculator.html"><b>Sales tax</b><span>GST, HST, QST and PST by province, added or removed.</span></a><a class="card" href="car-loan-calculator.html"><b>Car loan</b><span>Payment and total cost of financing a vehicle.</span></a><a class="card" href="tfsa-vs-rrsp-calculator.html"><b>TFSA or RRSP?</b><span>Which leaves you more money after tax.</span></a></div>
+<h2>Guides</h2><div class="grid"><a class="card" href="mortgage-canada.html"><b style="font-size:19px">How a mortgage payment is calculated in Canada</b></a><a class="card" href="pay-off-credit-card.html"><b style="font-size:19px">Paying off a credit card faster</b></a><a class="card" href="50-30-20-rule.html"><b style="font-size:19px">The 50/30/20 rule, simply explained</b></a></div>
 <aside data-soutien hidden></aside>
 </div></main>
-
-<style>
-footer{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
-</style>
-<footer class="band"><div class="wrap">
-  <p style="margin:0 0 8px"><a href="mortgage-canada.html">Mortgages in Canada</a> · <a href="pay-off-credit-card.html">Paying off a credit card</a> · <a href="50-30-20-rule.html">50/30/20 rule</a> · <a href="privacy.html">Privacy</a> · <a href="../" lang="fr" hreflang="fr">Français</a></p>
-  Calculs futés · Free tool, no account. Your entries stay in your browser. Results are estimates for information only and are not financial advice.
-</div></footer>
-
-<script>
-{
-const $=id=>document.getElementById(id);
-const fmt=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
-const fmt2=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});
-const num=id=>Math.max(0,parseFloat($(id).value)||0);
-const stat=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
-const dur=m=>{const y=Math.floor(m/12),r=Math.round(m%12);return [y?`${y} year${y>1?'s':''}`:'',r?`${r} month${r>1?'s':''}`:''].filter(Boolean).join(' ')||'0 months'};
-const short=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+Math.round(v/1e3)+'k':'$'+Math.round(v);
-
-/* Graphique en aires : series = [{pts:[...], fill}] cumulées, x en années */
-const charts={};
-function area(svgId,series,xMax,xLab){
-  const s=$(svgId);
-  const draw=()=>{
-    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-    const small=W<520,L=small?54:64,R=12,T=12,B=30;
-    const top=Math.max(1,...series[series.length-1].pts);
-    const n=series[0].pts.length-1||1;
-    const X=i=>L+(W-L-R)*i/n,Y=v=>T+(H-T-B)*(1-v/top);
-    let g='';
-    for(let k=0;k<=4;k++){const v=top*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mute)">${short(v)}</text>`}
-    const ticks=small?3:6;
-    for(let k=0;k<=ticks;k++){const yr=Math.round(xMax*k/ticks),x=L+(W-L-R)*yr/xMax;g+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${yr}${k===ticks&&!small?' '+xLab:''}</text>`}
-    let prev=null;
-    for(const se of series){
-      const up=se.pts.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
-      const down=prev?prev.map((v,i)=>`${X(i)},${Y(v)}`).reverse().join(' '):`${X(n)},${Y(0)} ${X(0)},${Y(0)}`;
-      g+=`<polygon points="${up} ${down}" fill="${se.fill}" ${se.stroke?`stroke="${se.stroke}"`:''}/>`;
-      prev=se.pts;
-    }
-    s.innerHTML=g;
-  };
-  if(!charts[svgId]){charts[svgId]=new ResizeObserver(()=>charts[svgId].fn());charts[svgId].observe(s)}
-  charts[svgId].fn=draw;draw();
-}
-
-function hypo(){
-  const P=num('h-p'),r=num('h-r')/100,y=Math.max(1,num('h-y')),f=+$('h-f').value;
-  const i=r?Math.pow(1+r/2,2/f)-1:0,n=Math.round(y*f);
-  const pay=i?P*i/(1-Math.pow(1+i,-n)):P/n;
-  $('h-lab').textContent={12:'Monthly payment',26:'Bi-weekly payment',52:'Weekly payment'}[f];
-  $('h-out').textContent=fmt2.format(pay||0);
-  const tot=pay*n;
-  $('h-stats').innerHTML=stat(fmt.format(tot-P),'total interest paid')+stat(fmt.format(tot),'total repaid')+stat(fmt.format(pay*f/12),'monthly equivalent');
-  const pts=[];let b=P;
-  for(let k=0;k<=y;k++){pts.push(Math.max(0,b));for(let j=0;j<f;j++)b=b*(1+i)-pay}
-  area('h-fig',[{pts,fill:'var(--teal)'}],y,'yrs');
-}
-function epar(){
-  const P=num('e-p'),C=num('e-c'),r=num('e-r')/100,y=Math.max(1,Math.round(num('e-y')));
-  const i=r/12;let v=P,dep=P;const pv=[P],pd=[P];
-  for(let m=1;m<=y*12;m++){v=v*(1+i)+C;dep+=C;if(m%12===0){pv.push(v);pd.push(dep)}}
-  $('e-out').textContent=fmt.format(v);
-  $('e-stats').innerHTML=stat(fmt.format(dep),'paid in by you')+stat(fmt.format(v-dep),'interest earned')+stat(dep?Math.round((v-dep)/v*100)+'%':'—','share from interest');
-  area('e-fig',[{pts:pd,fill:'var(--soft)',stroke:'var(--teal)'},{pts:pv,fill:'var(--teal)'}],y,'yrs');
-}
-function dette(){
-  const B=num('d-b'),i=num('d-r')/100/12,M=num('d-m');
-  if(!B){$('d-out').textContent='0 months';$('d-stats').innerHTML='';$('d-fig').innerHTML='';return}
-  if(M<=B*i){
-    $('d-out').innerHTML='<span class="warn">never</span>';
-    $('d-stats').innerHTML=stat(fmt2.format(B*i),'interest each month')+stat(fmt2.format(B*i+1),'minimum payment to make progress');
-    $('d-fig').innerHTML='';return;
-  }
-  let b=B,m=0,int=0;const pts=[B];
-  while(b>0.005&&m<1200){const it=b*i;int+=it;b=b+it-M;m++;if(m%12===0)pts.push(Math.max(0,b))}
-  if(m%12)pts.push(0);
-  $('d-out').textContent=dur(m);
-  $('d-stats').innerHTML=stat(fmt.format(int),'interest paid')+stat(fmt.format(B+int),'total repaid')+stat(fmt2.format(i?B*i/(1-Math.pow(1+i,-24)):B/24),'per month to finish in 2 years');
-  area('d-fig',[{pts,fill:'var(--teal)'}],pts.length-1,'yrs');
-}
-function budget(){
-  const I=num('b-i'),N=num('b-n'),W=num('b-w'),S=I-N-W;
-  $('b-out').textContent=fmt.format(S);
-  const pc=v=>I?Math.round(v/I*100):0;
-  $('b-msg').textContent=!I?'Enter your take-home pay.':S<0?'Your spending is higher than your income.':pc(S)>=20?`You set aside ${pc(S)}%: the 20% goal is met.`:`You set aside ${pc(S)}%; you need ${fmt.format(I*.2-S)} more per month to reach 20%.`;
-  const rows=[['Needs',N,.5],['Wants',W,.3],['Savings and debt',Math.max(0,S),.2]];
-  $('b-rows').innerHTML=rows.map(([l,v,t])=>`<div class="row"><div class="t"><span>${l}</span><span>${fmt.format(v)} · ${pc(v)}% <small style="color:var(--mute);font-weight:400">(target ${t*100}% = ${fmt.format(I*t)})</small></span></div><div class="bar"><i style="width:${Math.min(100,pc(v))}%"></i></div></div>`).join('');
-}
-const run={h:hypo,e:epar,d:dette,b:budget};
-
-/* Remember entries in this browser only */
-const KEY='calculs-futes-en-v1';let saved={};
-try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-for(const el of document.querySelectorAll('form input,form select')){
-  if(saved[el.id]!=null)el.value=saved[el.id];
-  el.addEventListener('input',()=>{run[el.closest('form').dataset.k]();saved[el.id]=el.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
-}
-for(const f of document.querySelectorAll('form'))f.addEventListener('submit',e=>e.preventDefault());
-
-const views=['hypotheque','epargne','dette','budget'];
-function show(){
-  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'hypotheque';
-  for(const n of views)$('v-'+n).hidden=n!==v;
-  for(const a of document.querySelectorAll('#tabs a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
-  Object.values(run).forEach(fn=>fn());
-}
-addEventListener('hashchange',show);show();
-}
-</script>
+<footer class="band"><div class="wrap"><p><a href="mortgage-calculator.html">Mortgage</a> · <a href="savings-calculator.html">Savings</a> · <a href="debt-payoff-calculator.html">Debt payoff</a> · <a href="budget-calculator.html">50/30/20 budget</a> · <a href="hourly-to-salary-calculator.html">Hourly ↔ salary</a> · <a href="sales-tax-calculator.html">Sales tax</a> · <a href="car-loan-calculator.html">Car loan</a> · <a href="tfsa-vs-rrsp-calculator.html">TFSA or RRSP?</a></p><p><a href="mortgage-canada.html">How a mortgage payment is calculated in Canada</a> · <a href="pay-off-credit-card.html">Paying off a credit card faster</a> · <a href="50-30-20-rule.html">The 50/30/20 rule, simply explained</a> · <a href="privacy.html">Privacy</a></p><p>Calculs futés · Free tools, no account. Your entries stay in your browser. Results are estimates for information only and are not financial advice.</p></div></footer>
 </body>
 </html>
