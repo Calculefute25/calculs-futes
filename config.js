@@ -10,7 +10,7 @@ window.CF_CONFIG = {
 
   /* Bouton de don : l'adresse de votre page Ko-fi, Buy Me a Coffee ou PayPal.me,
      ex. 'https://ko-fi.com/calculsfutes' */
-  don: '',
+  don: 'https://ko-fi.com/calculefute',
 
   /* Liens d'affiliation : chaque offre s'affiche sous les calculateurs concernés.
      outils : 'hypotheque', 'epargne', 'dette', 'budget' (un ou plusieurs).
