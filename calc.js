@@ -154,6 +154,7 @@ celi(){
   $('rows').innerHTML=bars([[T('REER, après impôt au retrait','RRSP, after tax at withdrawal'),m0.format(rrsp),rrsp/mx*100],[T('CELI, retrait libre d’impôt','TFSA, tax-free withdrawal'),m0.format(tfsa),tfsa/mx*100]]);
 }};
 
+{const m=document.querySelector('.menu-in'),cur=m&&m.querySelector('[aria-current]');if(cur&&cur.offsetLeft+cur.offsetWidth>m.clientWidth)m.scrollLeft=cur.offsetLeft-24}
 const k=document.body.dataset.calc,run0=C[k];
 if(run0){
   const KEY='cf-'+k+(EN?'-en':'-fr'),KA=KEY+'-A';let saved={},A=null;
@@ -180,7 +181,11 @@ if(run0){
     cmpBox.hidden=false;
     const rows=MET.map(([l,v,f],j)=>{const a=A.met[j]?.[1]??0,d=v-a;return `<tr><td>${l}</td><td class="n">${f.format(a)}</td><td class="n">${f.format(v)}</td><td class="n ${d>0.5?'up':d<-0.5?'down':''}">${d>0?'+':''}${f.format(d)}</td></tr>`}).join('');
     cmpBox.innerHTML=`<h3>${T('Comparaison','Comparison')}</h3><p class="cap">${T('Scénario A','Scenario A')} : ${A.desc}</p><div class="scroll"><table><thead><tr><th></th><th class="n">${T('Scénario A','Scenario A')}</th><th class="n">${T('Actuel','Current')}</th><th class="n">${T('Écart','Difference')}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="cap">${T('Modifiez les champs pour comparer avec le scénario A.','Change the fields to compare with scenario A.')} <button type="button" class="link" data-a="clear">${T('Effacer le scénario A','Clear scenario A')}</button></p>`}
-  const run=()=>{run0();showAmort();drawCmp()};
+  const outEl=$('out');let last=null,first=true;
+  const run=()=>{run0();showAmort();drawCmp();
+    if(outEl&&last!==null&&outEl.textContent!==last){outEl.classList.remove('flash');void outEl.offsetWidth;outEl.classList.add('flash')}
+    if(outEl)last=outEl.textContent;
+    if(first){first=false;const f=$('fig');if(f)f.classList.add('drawn')}};
   out.addEventListener('click',async e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
     if(a==='share'){const p=new URLSearchParams();for(const el of fields)p.set(el.id,el.value);const url=location.origin+location.pathname+'?'+p;
       try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);say(T('Lien copié : collez-le où vous voulez.','Link copied: paste it anywhere.'))}catch(err){say(url)}}
