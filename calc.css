@@ -119,6 +119,7 @@ td.up{color:#b3261e}td.down{color:#1e7b45}
 .fig svg.drawn polygon{animation:reveal 1.1s ease-out both}
 @keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .menu a{position:relative}
+#amort th,#amort td{padding-left:8px;padding-right:8px;font-size:14px}#amort th{white-space:normal}
 [hidden]{display:none!important}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
 footer p{margin:0 0 8px}

@@ -50,12 +50,17 @@ const months=id=>{const v=num(id),u=$(id+'u');return Math.max(1,Math.round(u&&u.
 /* Solde d'un prêt : un point par année + le point final ; renvoie aussi le solde après k périodes */
 const balance=(P,i,pay,N,f)=>{const pts=[P];let b=P;for(let k=1;k<=N;k++){b=Math.max(0,b*(1+i)-pay);if(k%f===0||k===N)pts.push(b)}return pts};
 const balAt=(P,i,pay,k)=>{let b=P;for(let j=0;j<k;j++)b=Math.max(0,b*(1+i)-pay);return b};
+/* Apport initial saisi en $ ou en % du prix (sélecteur id+'u') */
+const down=(id,base)=>{const v=num(id),u=$(id+'u');return Math.min(base,u&&u.value==='%'?base*Math.min(100,v)/100:v)};
+/* Mise de fonds minimale au Canada et prime d'assurance SCHL (barème des propriétaires-occupants) */
+const minDown=V=>V<=5e5?V*.05:V<1.5e6?25000+(V-5e5)*.1:V*.2;
+const premRate=ltv=>ltv<=.8?0:ltv<=.85?.028:ltv<=.9?.031:.04;
 const pl=(n,fr,en)=>EN?`${n} ${en}${n>1?'s':''}`:`${n} ${fr}`;
 /* Tableau d'amortissement annuel : [année, capital, intérêts, solde] */
-const amort=(P,i,pay,N,f)=>{const rows=[];let b=P,ip=0,cp=0;for(let k=1;k<=N;k++){const it=b*i,pr=Math.min(b,pay-it);ip+=it;cp+=pr;b=Math.max(0,b-pr);if(k%f===0||k===N){rows.push([Math.ceil(k/f),cp,ip,b]);ip=0;cp=0}}return rows};
+const amort=(P,i,pay,N,f)=>{const rows=[];let b=P,ip=0,cp=0,ci=0,cc=0;for(let k=1;k<=N;k++){const it=b*i,pr=Math.min(b,pay-it);ip+=it;cp+=pr;b=Math.max(0,b-pr);if(k%f===0||k===N){cc+=cp;ci+=ip;rows.push([Math.ceil(k/f),cp,ip,cc,ci,b]);ip=0;cp=0}}return rows};
 let MET=null,ROWS=null;/* indicateurs (comparaison) et lignes d'amortissement de la calculatrice courante */
 function showAmort(){const box=$('amort');if(!box||!ROWS)return;
-  box.querySelector('tbody').innerHTML=ROWS.map(([y,c,it,b])=>`<tr><td>${y}</td><td class="n">${m0.format(c)}</td><td class="n">${m0.format(it)}</td><td class="n">${m0.format(b)}</td></tr>`).join('')}
+  box.querySelector('tbody').innerHTML=ROWS.map(([y,c,it,cc,ci,b])=>`<tr><td>${y}</td><td class="n">${m0.format(c)}</td><td class="n">${m0.format(it)}</td><td class="n"><b>${m0.format(cc)}</b></td><td class="n"><b>${m0.format(ci)}</b></td><td class="n">${m0.format(b)}</td></tr>`).join('')}
 
 /* Taux de taxe de vente vérifiés auprès de l'ARC (canada.ca), décembre 2026 */
 const PROV=[
@@ -68,17 +73,20 @@ const PROV=[
 
 const C={
 hypotheque(){
-  const P=num('h-p'),r=num('h-r')/100,M=months('h-y'),f=+$('h-f').value,tm=Math.min(+$('h-t').value*12,M);
+  const V=num('h-v'),D=down('h-d',V),base=V-D,r=num('h-r')/100,M=months('h-y'),f=+$('h-f').value,tm=Math.min(+$('h-t').value*12,M);
+  const mn=minDown(V),ok=D+0.5>=mn,pr=ok&&V<1.5e6&&V>0?premRate(base/V):0,prem=base*pr,P=base+prem,dp=V?D/V*100:0;
+  $('h-msg').innerHTML=!V?'':!ok?`<span class="warn">${T(`Mise de fonds trop basse : il faut au moins ${m0.format(mn)} pour ce prix.`,`Down payment too low: you need at least ${m0.format(mn)} at this price.`)}</span>`
+    :T(`Mise de fonds : ${m0.format(D)} (${nf.format(Math.round(dp*10)/10)} %)`,`Down payment: ${m0.format(D)} (${nf.format(Math.round(dp*10)/10)}%)`)+(pr?T(` · prime SCHL de ${pc(pr*100)} ajoutée au prêt`,` · ${pc(pr*100)} CMHC premium added to the loan`):'');
   const i=effRate(r,f,2),n=Math.max(1,Math.round(M/12*f)),pay=payment(P,i,n);
   $('h-lab').textContent={12:T('Paiement mensuel','Monthly payment'),26:T('Paiement aux deux semaines','Bi-weekly payment'),52:T('Paiement hebdomadaire','Weekly payment')}[f];
   $('out').textContent=m2.format(pay||0);
   const tot=pay*n,kt=Math.round(tm/12*f),bt=balAt(P,i,pay,kt),it=pay*kt-(P-bt),ty=tm/12;
   const tl=Number.isInteger(ty)?pl(ty,'ans','year').replace(/^1 ans$/,'1 an'):dur(tm);
-  $('stats').innerHTML=stat(m0.format(bt),T(`solde à la fin du terme (${tl})`,`balance at end of term (${tl})`))+stat(m0.format(it),T('intérêts payés pendant le terme','interest paid during the term'))+stat(m0.format(tot-P),T('intérêts sur tout l’amortissement','interest over the full amortization'))+stat(m0.format(pay*f/12),T('équivalent par mois','monthly equivalent'));
+  $('stats').innerHTML=stat(m0.format(P),T('montant du prêt'+(prem?' (prime incluse)':''),'loan amount'+(prem?' (premium included)':'')))+(prem?stat(m0.format(prem),T('prime d’assurance SCHL','CMHC insurance premium')):'')+stat(m0.format(bt),T(`solde à la fin du terme (${tl})`,`balance at end of term (${tl})`))+stat(m0.format(it),T('intérêts payés pendant le terme','interest paid during the term'))+stat(m0.format(tot-P),T('intérêts sur tout l’amortissement','interest over the full amortization'))+(f===12?'':stat(m0.format(pay*f/12),T('équivalent par mois','monthly equivalent')));
   const pts=balance(P,i,pay,n,f);
   area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
   ROWS=amort(P,i,pay,n,f);
-  MET=[[$('h-lab').textContent,pay,m2],[T('Solde à la fin du terme','Balance at end of term'),bt,m0],[T('Intérêts pendant le terme','Interest during the term'),it,m0],[T('Intérêts sur tout l’amortissement','Interest over the amortization'),tot-P,m0]];
+  MET=[[$('h-lab').textContent,pay,m2],[T('Montant du prêt','Loan amount'),P,m0],[T('Solde à la fin du terme','Balance at end of term'),bt,m0],[T('Intérêts pendant le terme','Interest during the term'),it,m0],[T('Intérêts sur tout l’amortissement','Interest over the amortization'),tot-P,m0]];
 },
 epargne(){
   const P=num('e-p'),Cm=num('e-c'),r=num('e-r')/100,M=months('e-y'),i=r/12;
@@ -90,18 +98,19 @@ epargne(){
   area('fig',[{pts:pd,fill:'var(--soft)',stroke:'var(--teal)'},{pts:pv,fill:'var(--teal)'}],y);
 },
 dette(){
-  const B=num('d-b'),i=num('d-r')/100/12,M=num('d-m'),tg=Math.max(1,Math.round(num('d-t')));
+  const B0=num('d-b'),I0=Math.min(B0,num('d-i')),B=B0-I0,i=num('d-r')/100/12,M=num('d-m'),tg=Math.max(1,Math.round(num('d-t')));
   const need=payment(B,i,tg);
   $('need').textContent=B?m2.format(need):'—';
   $('needlab').textContent=T(`par mois pour rembourser en ${dur(tg)}`,`per month to pay it off in ${dur(tg)}`);
-  if(!B){$('out').textContent=T('0 mois','0 months');$('stats').innerHTML='';$('fig').innerHTML='';return}
+  const lump=I0?stat(m0.format(I0),T('versement initial','upfront payment'))+stat(m0.format(B),T('solde après le versement','balance after the payment')):'';
+  if(!B){$('out').textContent=T('0 mois','0 months');$('stats').innerHTML=lump;$('fig').innerHTML='';return}
   if(M<=B*i){$('out').innerHTML=`<span class="warn">${T('jamais','never')}</span>`;
-    $('stats').innerHTML=stat(m2.format(B*i),T('intérêts chaque mois','interest each month'))+stat(m2.format(B*i+1),T('paiement minimum pour avancer','minimum payment to make progress'));$('fig').innerHTML='';return}
+    $('stats').innerHTML=lump+stat(m2.format(B*i),T('intérêts chaque mois','interest each month'))+stat(m2.format(B*i+1),T('paiement minimum pour avancer','minimum payment to make progress'));$('fig').innerHTML='';return}
   let b=B,m=0,int=0;const pts=[B];
   while(b>0.005&&m<1200){const it=b*i;int+=it;b=b+it-M;m++;if(m%12===0)pts.push(Math.max(0,b))}
   if(m%12)pts.push(0);
   $('out').textContent=dur(m);
-  $('stats').innerHTML=stat(m0.format(int),T('intérêts payés','interest paid'))+stat(m0.format(B+int),T('total remboursé','total repaid'))+stat(m0.format(need*tg-B),T(`intérêts si remboursé en ${dur(tg)}`,`interest if paid off in ${dur(tg)}`));
+  $('stats').innerHTML=lump+stat(m0.format(int),T('intérêts payés','interest paid'))+stat(m0.format(B0+int),T('total remboursé','total repaid'))+stat(m0.format(need*tg-B),T(`intérêts si remboursé en ${dur(tg)}`,`interest if paid off in ${dur(tg)}`));
   area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
 },
 budget(){
@@ -134,11 +143,11 @@ taxes(){
   $('tbl').innerHTML=[[T('Montant avant taxes','Amount before tax'),base],...parts,[T('Total des taxes','Total tax')+' ('+pc(rate)+')',total-base],[T('Total','Total'),total]].map(([l,v],k,arr)=>`<tr${k===arr.length-1?' style="font-weight:600"':''}><td>${l}</td><td class="n">${m2.format(v)}</td></tr>`).join('');
 },
 auto(){
-  const P=num('a-p'),D=num('a-d'),Tr=num('a-t'),r=num('a-r')/100,n=Math.min(120,Math.max(1,Math.round(num('a-n')))),f=+$('a-f').value;
+  const P=num('a-p'),D=down('a-d',P),Tr=num('a-t'),r=num('a-r')/100,n=Math.min(120,Math.max(1,Math.round(num('a-n')))),f=+$('a-f').value;
   const L=Math.max(0,P-D-Tr),i=effRate(r,f,12),N=Math.round(n/12*f),pay=payment(L,i,N);
   $('cap').textContent={12:T('Paiement mensuel','Monthly payment'),26:T('Paiement aux deux semaines','Bi-weekly payment'),52:T('Paiement hebdomadaire','Weekly payment')}[f];
   $('out').textContent=m2.format(pay||0);
-  $('stats').innerHTML=stat(m0.format(L),T('montant financé','amount financed'))+stat(m0.format(pay*N-L),T('intérêts payés','interest paid'))+stat(m0.format(pay*N+D+Tr),T('coût total du véhicule','total cost of the vehicle'));
+  $('stats').innerHTML=stat(m0.format(D),T('apport initial','down payment'))+stat(m0.format(L),T('montant financé','amount financed'))+stat(m0.format(pay*N-L),T('intérêts payés','interest paid'))+stat(m0.format(pay*N+D+Tr),T('coût total du véhicule','total cost of the vehicle'));
   const pts=balance(L,i,pay,N,f);
   area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
   ROWS=amort(L,i,pay,N,f);
@@ -173,7 +182,7 @@ if(run0){
   out.appendChild(bar);
   let cmpBox=null;
   if(cmp){cmpBox=document.createElement('div');cmpBox.id='cmp';cmpBox.hidden=true;out.appendChild(cmpBox);
-    const am=document.createElement('details');am.id='amort';am.innerHTML=`<summary>${T('Tableau d’amortissement année par année','Year-by-year amortization table')}</summary><div class="scroll"><table><thead><tr><th>${T('Année','Year')}</th><th class="n">${T('Capital remboursé','Principal paid')}</th><th class="n">${T('Intérêts','Interest')}</th><th class="n">${T('Solde','Balance')}</th></tr></thead><tbody></tbody></table></div>`;out.appendChild(am)}
+    const am=document.createElement('details');am.id='amort';am.innerHTML=`<summary>${T('Remboursement année par année : capital et intérêts cumulés','Year by year: cumulative principal and interest')}</summary><div class="scroll"><table><thead><tr><th>${T('Année','Year')}</th><th class="n">${T('Capital de l’année','Principal that year')}</th><th class="n">${T('Intérêts de l’année','Interest that year')}</th><th class="n">${T('Capital cumulé','Total principal')}</th><th class="n">${T('Intérêts cumulés','Total interest')}</th><th class="n">${T('Solde','Balance')}</th></tr></thead><tbody></tbody></table></div>`;if(k==='hypotheque')am.open=true;out.appendChild(am)}
   const say=t=>{const m=bar.querySelector('.msg');m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>m.textContent='',4000)};
   const label=el=>(el.closest('label')?.childNodes[0]?.textContent||el.id).trim();
   const showVal=el=>{if(el.tagName==='SELECT')return el.options[el.selectedIndex]?.text;const nx=el.nextElementSibling,v=nf.format(+el.value||0);return v+(nx?.tagName==='SPAN'?' '+nx.textContent:nx?.classList.contains('u')?' '+nx.options[nx.selectedIndex].text:'')};
