@@ -3,282 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculs futés · Calculatrices hypothèque, épargne, dette et budget</title>
-<meta name="description" content="Calculatrices gratuites en français : paiement hypothécaire canadien, épargne et intérêts composés, remboursement de dette et budget 50/30/20. Sans compte, résultats instantanés.">
+<title>Calculs futés · Calculatrices financières gratuites (hypothèque, taxes, salaire, budget)</title>
+<meta name="description" content="Huit calculatrices financières gratuites pour le Canada : hypothèque, épargne, dette, budget 50/30/20, salaire, taxes de vente, prêt auto, CELI ou REER. Sans compte.">
 <link rel="canonical" href="https://calculefute25.github.io/calculs-futes/">
 <link rel="alternate" hreflang="fr-CA" href="https://calculefute25.github.io/calculs-futes/">
 <link rel="alternate" hreflang="en-CA" href="https://calculefute25.github.io/calculs-futes/en/">
-<meta property="og:title" content="Calculs futés : vos chiffres d'argent, en clair">
-<meta property="og:description" content="Hypothèque, épargne, dette, budget : quatre calculatrices gratuites, sans compte.">
+<link rel="alternate" hreflang="x-default" href="https://calculefute25.github.io/calculs-futes/">
+<meta property="og:title" content="Calculs futés · Calculatrices financières gratuites (hypothèque, taxes, salaire, budget)">
+<meta property="og:description" content="Huit calculatrices financières gratuites pour le Canada : hypothèque, épargne, dette, budget 50/30/20, salaire, taxes de vente, prêt auto, CELI ou REER. Sans compte.">
 <meta property="og:type" content="website">
-<script src="config.js"></script>
-<style>
-.cf-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--teal);color:var(--bg);font-weight:600;text-decoration:none}
-.cf-btn:focus-visible,.cf-offre:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-[data-offres]{margin-top:24px}[data-offres] h3{font:600 15px Inter,sans-serif;margin:0 0 8px}
-.cf-offre{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;margin-bottom:8px;color:var(--ink);text-decoration:none}
-.cf-offre span{color:var(--mute);font-size:14px}.cf-mention{font-size:12px;color:var(--mute);margin:4px 0 0}
-[data-soutien]{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:18px 20px;margin-top:28px;background:var(--soft);border-radius:8px}[data-soutien] p{margin:0;max-width:60ch}
-[hidden]{display:none!important}
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:url" content="https://calculefute25.github.io/calculs-futes/">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calme, précis, comme une page de bulletin financier
-   IDEA: un bulletin de banque centrale qui fait vos calculs
-   PICTURE: le résultat en grand chiffre + un graphique réel qui suit vos saisies
-   COLOUR and TYPE: blanc, encre #14161a, sarcelle profonde #0b5d63 ; Libre Caslon + Inter
-   LAYOUT: titre en haut, entrées à gauche, résultat et graphique à droite (2/3) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6168,#9aa8aa);--teal:light-dark(#0b5d63,#4fb3ba);--soft:light-dark(#e4efef,#163033);--rule:light-dark(#d9dcdf,#2a3537);--field:light-dark(#f6f7f8,#121d1f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.scroll{overflow-x:auto}.scroll a{flex:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="calc.css">
+<script src="config.js"></script>
+<script>{const m={"hypotheque": "calculatrice-hypothecaire.html", "epargne": "calculatrice-epargne.html", "dette": "calculatrice-remboursement-dette.html", "budget": "calculatrice-budget.html"},k=location.hash.slice(1);if(m[k])location.replace(m[k])}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Calculs futés", "url": "https://calculefute25.github.io/calculs-futes/", "inLanguage": "fr-CA"}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4682944392185718"
      crossorigin="anonymous"></script>
 </head>
 <body>
-
-<style>
-header{border-bottom:1px solid var(--rule);padding-bottom:0}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
-.lede{color:var(--mute);max-width:62ch;margin:0 0 20px}
-nav{display:flex;gap:4px}
-nav a{padding:12px 16px;min-height:44px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
-nav a[aria-current]{color:var(--teal);border-color:var(--teal)}
-nav a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
-</style>
-<header class="band" style="padding-bottom:0">
-  <div class="wrap">
-    <h1>Calculs futés : vos chiffres d'argent, en clair</h1>
-    <p class="lede">Quatre calculatrices gratuites. Tout se calcule dans votre navigateur : rien n'est envoyé ni conservé ailleurs. <a href="en/" lang="en" hreflang="en">English version</a></p>
-    <nav class="scroll" id="tabs">
-      <a href="#hypotheque">Hypothèque</a>
-      <a href="#epargne">Épargne</a>
-      <a href="#dette">Remboursement de dette</a>
-      <a href="#budget">Budget 50/30/20</a>
-    </nav>
-  </div>
-</header>
-
-<style>
-.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
-@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.tool .out{order:-1}}
-form{display:grid;gap:14px}
-label{display:grid;gap:4px;font-size:14px;font-weight:500}
-.in{display:flex;align-items:center;background:var(--field);border:1px solid var(--rule);border-radius:6px}
-.in:focus-within{outline:2px solid var(--teal);outline-offset:1px}
-.in input,.in select{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:11px 12px;min-height:44px;outline:none;width:100%}
-.in span{padding:0 12px;color:var(--mute);white-space:nowrap}
-.big{font-size:clamp(40px,7vw,64px);line-height:1;color:var(--teal);margin:4px 0 6px;white-space:nowrap}
-.cap{color:var(--mute);font-size:14px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 24px;margin:20px 0;padding:16px 0;border-block:1px solid var(--rule)}
-.stats div{display:grid}.stats b{font-size:20px;font-weight:600;white-space:nowrap}.stats small{color:var(--mute);font-size:13px}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.note{font-size:13px;color:var(--mute);margin-top:14px;max-width:70ch}
-.warn{color:#b3261e;font-weight:500}
-section[hidden]{display:none}
-.rows{display:grid;gap:14px;margin-top:20px}
-.row{display:grid;gap:4px}.row .t{display:flex;justify-content:space-between;gap:12px;font-weight:500}
-.bar{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
-</style>
+<header class="top"><a class="brand" href="./">Calculs futés</a><nav><a href="#calculatrices">Toutes les calculatrices</a><a href="en/" lang="en" hreflang="en">English</a></nav></header>
 <main class="band"><div class="wrap">
-
-<section id="v-hypotheque">
-  <div class="tool">
-    <form data-k="h">
-      <label>Montant du prêt<div class="in"><input id="h-p" type="number" inputmode="decimal" min="0" step="1000" value="450000"><span>$</span></div></label>
-      <label>Taux annuel<div class="in"><input id="h-r" type="number" inputmode="decimal" min="0" step="0.05" value="4.79"><span>%</span></div></label>
-      <label>Amortissement<div class="in"><input id="h-y" type="number" inputmode="numeric" min="1" max="40" value="25"><span>ans</span></div></label>
-      <label>Fréquence des paiements<div class="in"><select id="h-f"><option value="12">Mensuelle</option><option value="26">Aux deux semaines</option><option value="52">Hebdomadaire</option></select></div></label>
-    </form>
-    <div class="out">
-      <p class="cap" id="h-lab">Paiement mensuel</p>
-      <div class="big" id="h-out">—</div>
-      <div class="stats" id="h-stats"></div>
-      <div class="fig"><svg id="h-fig" role="img" aria-label="Solde restant du prêt au fil des années"></svg></div>
-      <div class="key"><span><i style="background:var(--teal)"></i>Solde restant</span></div>
-      <p class="note">Calcul à la canadienne : intérêt composé semestriellement, comme le prévoit la Loi sur l'intérêt pour les prêts hypothécaires à taux fixe. Résultat indicatif, sans assurance prêt hypothécaire ni taxes foncières. <a href="hypotheque-canada.html">Comprendre le calcul hypothécaire</a></p>
-      <div data-offres="hypotheque" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section id="v-epargne" hidden>
-  <div class="tool">
-    <form data-k="e">
-      <label>Montant de départ<div class="in"><input id="e-p" type="number" inputmode="decimal" min="0" step="100" value="5000"><span>$</span></div></label>
-      <label>Ajout chaque mois<div class="in"><input id="e-c" type="number" inputmode="decimal" min="0" step="25" value="300"><span>$</span></div></label>
-      <label>Rendement annuel estimé<div class="in"><input id="e-r" type="number" inputmode="decimal" min="0" step="0.1" value="5"><span>%</span></div></label>
-      <label>Durée<div class="in"><input id="e-y" type="number" inputmode="numeric" min="1" max="60" value="20"><span>ans</span></div></label>
-    </form>
-    <div class="out">
-      <p class="cap" id="e-lab">Valeur estimée</p>
-      <div class="big" id="e-out">—</div>
-      <div class="stats" id="e-stats"></div>
-      <div class="fig"><svg id="e-fig" role="img" aria-label="Croissance de l'épargne : versements et intérêts"></svg></div>
-      <div class="key"><span><i style="background:var(--soft);border:1px solid var(--teal)"></i>Vos versements</span><span><i style="background:var(--teal)"></i>Intérêts gagnés</span></div>
-      <p class="note">Rendement composé mensuellement et supposé constant. Les placements réels varient ; ce n'est pas un conseil financier.</p>
-      <div data-offres="epargne" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section id="v-dette" hidden>
-  <div class="tool">
-    <form data-k="d">
-      <label>Solde de la dette<div class="in"><input id="d-b" type="number" inputmode="decimal" min="0" step="100" value="8000"><span>$</span></div></label>
-      <label>Taux annuel<div class="in"><input id="d-r" type="number" inputmode="decimal" min="0" step="0.1" value="19.99"><span>%</span></div></label>
-      <label>Paiement chaque mois<div class="in"><input id="d-m" type="number" inputmode="decimal" min="0" step="10" value="250"><span>$</span></div></label>
-    </form>
-    <div class="out">
-      <p class="cap">Dette remboursée dans</p>
-      <div class="big" id="d-out">—</div>
-      <div class="stats" id="d-stats"></div>
-      <div class="fig"><svg id="d-fig" role="img" aria-label="Solde de la dette mois après mois"></svg></div>
-      <div class="key"><span><i style="background:var(--teal)"></i>Solde restant</span></div>
-      <p class="note">Suppose que le taux reste fixe et qu'aucun nouvel achat ne s'ajoute à la dette. <a href="rembourser-carte-de-credit.html">Stratégies pour rembourser plus vite</a></p>
-      <div data-offres="dette" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section id="v-budget" hidden>
-  <div class="tool">
-    <form data-k="b">
-      <label>Revenu net mensuel<div class="in"><input id="b-i" type="number" inputmode="decimal" min="0" step="50" value="4200"><span>$</span></div></label>
-      <label>Ce que vous dépensez en besoins<div class="in"><input id="b-n" type="number" inputmode="decimal" min="0" step="50" value="2400"><span>$</span></div></label>
-      <label>Ce que vous dépensez en envies<div class="in"><input id="b-w" type="number" inputmode="decimal" min="0" step="50" value="1000"><span>$</span></div></label>
-    </form>
-    <div class="out">
-      <p class="cap">Reste pour l'épargne et les dettes</p>
-      <div class="big" id="b-out">—</div>
-      <p class="cap" id="b-msg"></p>
-      <div class="rows" id="b-rows"></div>
-      <p class="note">Règle 50/30/20 : 50 % du revenu net aux besoins (logement, épicerie, transport), 30 % aux envies, 20 % à l'épargne et au remboursement des dettes. Un repère, pas une obligation. <a href="regle-50-30-20.html">Tout sur la règle 50/30/20</a></p>
-      <div data-offres="budget" hidden></div>
-    </div>
-  </div>
-</section>
-
+<h1>Calculs futés : vos chiffres d’argent, en clair</h1>
+<p class="lede">Huit calculatrices gratuites pensées pour le Canada. Tout se calcule dans votre navigateur : rien n’est envoyé ni conservé ailleurs.</p>
+<h2 id="calculatrices">Les calculatrices</h2><div class="grid"><a class="card" href="calculatrice-hypothecaire.html"><b>Hypothèque</b><span>Paiement selon le taux, l’amortissement et la fréquence, calcul canadien.</span></a><a class="card" href="calculatrice-epargne.html"><b>Épargne</b><span>Ce que deviennent vos économies avec les intérêts composés.</span></a><a class="card" href="calculatrice-remboursement-dette.html"><b>Remboursement de dette</b><span>Quand votre carte de crédit ou votre prêt sera payé.</span></a><a class="card" href="calculatrice-budget.html"><b>Budget 50/30/20</b><span>Vos dépenses comparées à la règle 50/30/20.</span></a><a class="card" href="calculatrice-salaire.html"><b>Salaire horaire ↔ annuel</b><span>Convertir un taux horaire en salaire annuel, et l’inverse.</span></a><a class="card" href="calculatrice-taxes.html"><b>Taxes de vente</b><span>TPS, TVH, TVQ et TVP par province, ajoutées ou retirées.</span></a><a class="card" href="calculatrice-pret-auto.html"><b>Prêt auto</b><span>Paiement et coût total d’un financement de véhicule.</span></a><a class="card" href="celi-ou-reer.html"><b>CELI ou REER ?</b><span>Lequel laisse le plus d’argent après impôt.</span></a></div>
+<h2>Guides</h2><div class="grid"><a class="card" href="hypotheque-canada.html"><b style="font-size:19px">Comment se calcule un paiement hypothécaire au Canada</b></a><a class="card" href="rembourser-carte-de-credit.html"><b style="font-size:19px">Rembourser une carte de crédit plus vite</b></a><a class="card" href="regle-50-30-20.html"><b style="font-size:19px">La règle 50/30/20 expliquée simplement</b></a></div>
 <aside data-soutien hidden></aside>
 </div></main>
-
-<style>
-footer{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
-</style>
-<footer class="band"><div class="wrap">
-  <p style="margin:0 0 8px"><a href="hypotheque-canada.html">Hypothèque au Canada</a> · <a href="rembourser-carte-de-credit.html">Rembourser une carte de crédit</a> · <a href="regle-50-30-20.html">Règle 50/30/20</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="en/" lang="en" hreflang="en">English</a></p>
-  Calculs futés · Outil gratuit, sans compte. Vos saisies restent dans votre navigateur. Les résultats sont des estimations à titre informatif et ne constituent pas un conseil financier.
-</div></footer>
-
-<script>
-{
-const $=id=>document.getElementById(id);
-const fmt=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
-const fmt2=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});
-const num=id=>Math.max(0,parseFloat($(id).value)||0);
-const stat=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
-const dur=m=>{const y=Math.floor(m/12),r=Math.round(m%12);return [y?`${y} an${y>1?'s':''}`:'',r?`${r} mois`:''].filter(Boolean).join(' ')||'0 mois'};
-const short=v=>v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' M$':v>=1e3?Math.round(v/1e3)+' k$':Math.round(v)+' $';
-
-/* Graphique en aires : series = [{pts:[...], fill}] cumulées, x en années */
-const charts={};
-function area(svgId,series,xMax,xLab){
-  const s=$(svgId);
-  const draw=()=>{
-    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-    const small=W<520,L=small?54:64,R=12,T=12,B=30;
-    const top=Math.max(1,...series[series.length-1].pts);
-    const n=series[0].pts.length-1||1;
-    const X=i=>L+(W-L-R)*i/n,Y=v=>T+(H-T-B)*(1-v/top);
-    let g='';
-    for(let k=0;k<=4;k++){const v=top*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mute)">${short(v)}</text>`}
-    const ticks=small?3:6;
-    for(let k=0;k<=ticks;k++){const yr=Math.round(xMax*k/ticks),x=L+(W-L-R)*yr/xMax;g+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${yr}${k===ticks&&!small?' '+xLab:''}</text>`}
-    let prev=null;
-    for(const se of series){
-      const up=se.pts.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
-      const down=prev?prev.map((v,i)=>`${X(i)},${Y(v)}`).reverse().join(' '):`${X(n)},${Y(0)} ${X(0)},${Y(0)}`;
-      g+=`<polygon points="${up} ${down}" fill="${se.fill}" ${se.stroke?`stroke="${se.stroke}"`:''}/>`;
-      prev=se.pts;
-    }
-    s.innerHTML=g;
-  };
-  if(!charts[svgId]){charts[svgId]=new ResizeObserver(()=>charts[svgId].fn());charts[svgId].observe(s)}
-  charts[svgId].fn=draw;draw();
-}
-
-function hypo(){
-  const P=num('h-p'),r=num('h-r')/100,y=Math.max(1,num('h-y')),f=+$('h-f').value;
-  const i=r?Math.pow(1+r/2,2/f)-1:0,n=Math.round(y*f);
-  const pay=i?P*i/(1-Math.pow(1+i,-n)):P/n;
-  $('h-lab').textContent={12:'Paiement mensuel',26:'Paiement aux deux semaines',52:'Paiement hebdomadaire'}[f];
-  $('h-out').textContent=fmt2.format(pay||0);
-  const tot=pay*n;
-  $('h-stats').innerHTML=stat(fmt.format(tot-P),'intérêts payés au total')+stat(fmt.format(tot),'total remboursé')+stat(fmt.format(pay*f/12),'équivalent par mois');
-  const pts=[];let b=P;
-  for(let k=0;k<=y;k++){pts.push(Math.max(0,b));for(let j=0;j<f;j++)b=b*(1+i)-pay}
-  area('h-fig',[{pts,fill:'var(--teal)'}],y,'ans');
-}
-function epar(){
-  const P=num('e-p'),C=num('e-c'),r=num('e-r')/100,y=Math.max(1,Math.round(num('e-y')));
-  const i=r/12;let v=P,dep=P;const pv=[P],pd=[P];
-  for(let m=1;m<=y*12;m++){v=v*(1+i)+C;dep+=C;if(m%12===0){pv.push(v);pd.push(dep)}}
-  $('e-out').textContent=fmt.format(v);
-  $('e-stats').innerHTML=stat(fmt.format(dep),'versé par vous')+stat(fmt.format(v-dep),'intérêts gagnés')+stat(dep?Math.round((v-dep)/v*100)+' %':'—','part due aux intérêts');
-  area('e-fig',[{pts:pd,fill:'var(--soft)',stroke:'var(--teal)'},{pts:pv,fill:'var(--teal)'}],y,'ans');
-}
-function dette(){
-  const B=num('d-b'),i=num('d-r')/100/12,M=num('d-m');
-  if(!B){$('d-out').textContent='0 mois';$('d-stats').innerHTML='';$('d-fig').innerHTML='';return}
-  if(M<=B*i){
-    $('d-out').innerHTML='<span class="warn">jamais</span>';
-    $('d-stats').innerHTML=stat(fmt2.format(B*i),'intérêts chaque mois')+stat(fmt2.format(B*i+1),'paiement minimum pour avancer');
-    $('d-fig').innerHTML='';return;
-  }
-  let b=B,m=0,int=0;const pts=[B];
-  while(b>0.005&&m<1200){const it=b*i;int+=it;b=b+it-M;m++;if(m%12===0)pts.push(Math.max(0,b))}
-  if(m%12)pts.push(0);
-  $('d-out').textContent=dur(m);
-  $('d-stats').innerHTML=stat(fmt.format(int),'intérêts payés')+stat(fmt.format(B+int),'total remboursé')+stat(fmt2.format(i?B*i/(1-Math.pow(1+i,-24)):B/24),'par mois pour finir en 2 ans');
-  area('d-fig',[{pts,fill:'var(--teal)'}],pts.length-1,'ans');
-}
-function budget(){
-  const I=num('b-i'),N=num('b-n'),W=num('b-w'),S=I-N-W;
-  $('b-out').textContent=fmt.format(S);
-  const pc=v=>I?Math.round(v/I*100):0;
-  $('b-msg').textContent=!I?'Entrez votre revenu net.':S<0?'Vos dépenses dépassent votre revenu.':pc(S)>=20?`Vous mettez ${pc(S)} % de côté : objectif de 20 % atteint.`:`Vous mettez ${pc(S)} % de côté ; il manque ${fmt.format(I*.2-S)} par mois pour atteindre 20 %.`;
-  const rows=[['Besoins',N,.5],['Envies',W,.3],['Épargne et dettes',Math.max(0,S),.2]];
-  $('b-rows').innerHTML=rows.map(([l,v,t])=>`<div class="row"><div class="t"><span>${l}</span><span>${fmt.format(v)} · ${pc(v)} % <small style="color:var(--mute);font-weight:400">(cible ${t*100} % = ${fmt.format(I*t)})</small></span></div><div class="bar"><i style="width:${Math.min(100,pc(v))}%"></i></div></div>`).join('');
-}
-const run={h:hypo,e:epar,d:dette,b:budget};
-
-/* Mémoriser les saisies dans ce navigateur seulement */
-const KEY='calculs-futes-v1';let saved={};
-try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-for(const el of document.querySelectorAll('form input,form select')){
-  if(saved[el.id]!=null)el.value=saved[el.id];
-  el.addEventListener('input',()=>{run[el.closest('form').dataset.k]();saved[el.id]=el.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
-}
-for(const f of document.querySelectorAll('form'))f.addEventListener('submit',e=>e.preventDefault());
-
-const views=['hypotheque','epargne','dette','budget'];
-function show(){
-  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'hypotheque';
-  for(const n of views)$('v-'+n).hidden=n!==v;
-  for(const a of document.querySelectorAll('#tabs a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
-  Object.values(run).forEach(fn=>fn());
-}
-addEventListener('hashchange',show);show();
-}
-</script>
+<footer class="band"><div class="wrap"><p><a href="calculatrice-hypothecaire.html">Hypothèque</a> · <a href="calculatrice-epargne.html">Épargne</a> · <a href="calculatrice-remboursement-dette.html">Remboursement de dette</a> · <a href="calculatrice-budget.html">Budget 50/30/20</a> · <a href="calculatrice-salaire.html">Salaire horaire ↔ annuel</a> · <a href="calculatrice-taxes.html">Taxes de vente</a> · <a href="calculatrice-pret-auto.html">Prêt auto</a> · <a href="celi-ou-reer.html">CELI ou REER ?</a></p><p><a href="hypotheque-canada.html">Comment se calcule un paiement hypothécaire au Canada</a> · <a href="rembourser-carte-de-credit.html">Rembourser une carte de crédit plus vite</a> · <a href="regle-50-30-20.html">La règle 50/30/20 expliquée simplement</a> · <a href="confidentialite.html">Confidentialité</a></p><p>Calculs futés · Outils gratuits, sans compte. Vos saisies restent dans votre navigateur. Les résultats sont des estimations à titre informatif et ne constituent pas un conseil financier.</p></div></footer>
 </body>
 </html>

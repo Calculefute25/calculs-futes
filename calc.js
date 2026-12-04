@@ -1,0 +1,149 @@
+/* Calculs futés — moteur partagé des calculatrices (FR/EN). La page indique sa calculatrice par <body data-calc="..."> */
+{
+const EN=/^en/i.test(document.documentElement.lang||'');
+const LOC=EN?'en-CA':'fr-CA';
+const T=(fr,en)=>EN?en:fr;
+const $=id=>document.getElementById(id);
+const m0=new Intl.NumberFormat(LOC,{style:'currency',currency:'CAD',maximumFractionDigits:0});
+const m2=new Intl.NumberFormat(LOC,{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});
+const nf=new Intl.NumberFormat(LOC,{maximumFractionDigits:3});
+const pc=v=>nf.format(v)+(EN?'%':' %');
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+const stat=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
+const dur=m=>{const y=Math.floor(m/12),r=Math.round(m%12);
+  const yy=y?(EN?`${y} year${y>1?'s':''}`:`${y} an${y>1?'s':''}`):'';const rr=r?(EN?`${r} month${r>1?'s':''}`:`${r} mois`):'';
+  return [yy,rr].filter(Boolean).join(' ')||T('0 mois','0 months')};
+const short=v=>EN?(v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+Math.round(v/1e3)+'k':'$'+Math.round(v))
+                 :(v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' M$':v>=1e3?Math.round(v/1e3)+' k$':Math.round(v)+' $');
+const YRS=T('ans','yrs');
+const bars=rows=>rows.map(([l,v,w,extra])=>`<div class="row"><div class="t"><span>${l}</span><span>${v}${extra?` <small style="color:var(--mute);font-weight:400">${extra}</small>`:''}</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,w))}%"></i></div></div>`).join('');
+
+/* Graphique en aires cumulées : series=[{pts,fill,stroke}] ; un point par année */
+let ro=null,drawFn=null;
+function area(svgId,series,xMax){
+  const s=$(svgId);if(!s)return;
+  drawFn=()=>{
+    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+    const small=W<520,L=small?54:64,R=12,Tp=12,B=30;
+    const top=Math.max(1,...series[series.length-1].pts);
+    const n=series[0].pts.length-1||1;
+    const X=i=>L+(W-L-R)*i/n,Y=v=>Tp+(H-Tp-B)*(1-v/top);
+    let g='';
+    for(let k=0;k<=4;k++){const v=top*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mute)">${short(v)}</text>`}
+    const ticks=Math.min(small?3:6,xMax);
+    for(let k=0;k<=ticks;k++){const yr=Math.round(xMax*k/ticks),x=L+(W-L-R)*yr/xMax;g+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${yr}${k===ticks&&!small?' '+YRS:''}</text>`}
+    let prev=null;
+    for(const se of series){
+      const up=se.pts.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+      const down=prev?prev.map((v,i)=>`${X(i)},${Y(v)}`).reverse().join(' '):`${X(n)},${Y(0)} ${X(0)},${Y(0)}`;
+      g+=`<polygon points="${up} ${down}" fill="${se.fill}" ${se.stroke?`stroke="${se.stroke}"`:''}/>`;prev=se.pts;
+    }
+    s.innerHTML=g;
+  };
+  if(!ro){ro=new ResizeObserver(()=>drawFn&&drawFn());ro.observe(s)}
+  drawFn();
+}
+const effRate=(r,f,comp)=>r?Math.pow(1+r/comp,comp/f)-1:0;
+const payment=(P,i,n)=>n?(i?P*i/(1-Math.pow(1+i,-n)):P/n):0;
+
+/* Taux de taxe de vente vérifiés auprès de l'ARC (canada.ca), décembre 2026 */
+const PROV=[
+ ['AB','Alberta','Alberta',5,0,0,''],['BC','Colombie-Britannique','British Columbia',5,0,7,T('TVP','PST')],
+ ['MB','Manitoba','Manitoba',5,0,7,T('TVD','RST')],['NB','Nouveau-Brunswick','New Brunswick',0,15,0,''],
+ ['NL','Terre-Neuve-et-Labrador','Newfoundland and Labrador',0,15,0,''],['NS','Nouvelle-Écosse','Nova Scotia',0,14,0,''],
+ ['NT','Territoires du Nord-Ouest','Northwest Territories',5,0,0,''],['NU','Nunavut','Nunavut',5,0,0,''],
+ ['ON','Ontario','Ontario',0,13,0,''],['PE','Île-du-Prince-Édouard','Prince Edward Island',0,15,0,''],
+ ['QC','Québec','Quebec',5,0,9.975,T('TVQ','QST')],['SK','Saskatchewan','Saskatchewan',5,0,6,T('TVP','PST')],['YT','Yukon','Yukon',5,0,0,'']];
+
+const C={
+hypotheque(){
+  const P=num('h-p'),r=num('h-r')/100,y=Math.max(1,num('h-y')),f=+$('h-f').value;
+  const i=effRate(r,f,2),n=Math.round(y*f),pay=payment(P,i,n);
+  $('h-lab').textContent={12:T('Paiement mensuel','Monthly payment'),26:T('Paiement aux deux semaines','Bi-weekly payment'),52:T('Paiement hebdomadaire','Weekly payment')}[f];
+  $('out').textContent=m2.format(pay||0);
+  const tot=pay*n;
+  $('stats').innerHTML=stat(m0.format(tot-P),T('intérêts payés au total','total interest paid'))+stat(m0.format(tot),T('total remboursé','total repaid'))+stat(m0.format(pay*f/12),T('équivalent par mois','monthly equivalent'));
+  const pts=[];let b=P;for(let k=0;k<=y;k++){pts.push(Math.max(0,b));for(let j=0;j<f;j++)b=b*(1+i)-pay}
+  area('fig',[{pts,fill:'var(--teal)'}],y);
+},
+epargne(){
+  const P=num('e-p'),Cm=num('e-c'),r=num('e-r')/100,y=Math.max(1,Math.round(num('e-y'))),i=r/12;
+  let v=P,dep=P;const pv=[P],pd=[P];
+  for(let m=1;m<=y*12;m++){v=v*(1+i)+Cm;dep+=Cm;if(m%12===0){pv.push(v);pd.push(dep)}}
+  $('out').textContent=m0.format(v);
+  $('stats').innerHTML=stat(m0.format(dep),T('versé par vous','paid in by you'))+stat(m0.format(v-dep),T('intérêts gagnés','interest earned'))+stat(v?Math.round((v-dep)/v*100)+(EN?'%':' %'):'—',T('part due aux intérêts','share from interest'));
+  area('fig',[{pts:pd,fill:'var(--soft)',stroke:'var(--teal)'},{pts:pv,fill:'var(--teal)'}],y);
+},
+dette(){
+  const B=num('d-b'),i=num('d-r')/100/12,M=num('d-m');
+  if(!B){$('out').textContent=T('0 mois','0 months');$('stats').innerHTML='';$('fig').innerHTML='';return}
+  if(M<=B*i){$('out').innerHTML=`<span class="warn">${T('jamais','never')}</span>`;
+    $('stats').innerHTML=stat(m2.format(B*i),T('intérêts chaque mois','interest each month'))+stat(m2.format(B*i+1),T('paiement minimum pour avancer','minimum payment to make progress'));$('fig').innerHTML='';return}
+  let b=B,m=0,int=0;const pts=[B];
+  while(b>0.005&&m<1200){const it=b*i;int+=it;b=b+it-M;m++;if(m%12===0)pts.push(Math.max(0,b))}
+  if(m%12)pts.push(0);
+  $('out').textContent=dur(m);
+  $('stats').innerHTML=stat(m0.format(int),T('intérêts payés','interest paid'))+stat(m0.format(B+int),T('total remboursé','total repaid'))+stat(m2.format(payment(B,i,24)),T('par mois pour finir en 2 ans','per month to finish in 2 years'));
+  area('fig',[{pts,fill:'var(--teal)'}],pts.length-1);
+},
+budget(){
+  const I=num('b-i'),N=num('b-n'),W=num('b-w'),S=I-N-W;
+  $('out').textContent=m0.format(S);
+  const p=v=>I?Math.round(v/I*100):0,P=v=>p(v)+(EN?'%':' %');
+  $('msg').textContent=!I?T('Entrez votre revenu net.','Enter your take-home pay.'):S<0?T('Vos dépenses dépassent votre revenu.','Your spending is higher than your income.'):p(S)>=20?T(`Vous mettez ${P(S)} de côté : objectif de 20 % atteint.`,`You set aside ${P(S)}: the 20% goal is met.`):T(`Vous mettez ${P(S)} de côté ; il manque ${m0.format(I*.2-S)} par mois pour atteindre 20 %.`,`You set aside ${P(S)}; you need ${m0.format(I*.2-S)} more per month to reach 20%.`);
+  $('rows').innerHTML=bars([[T('Besoins','Needs'),N,.5],[T('Envies','Wants'),W,.3],[T('Épargne et dettes','Savings and debt'),Math.max(0,S),.2]].map(([l,v,t])=>[l,`${m0.format(v)} · ${P(v)}`,p(v),`(${T('cible','target')} ${t*100}${EN?'%':' %'} = ${m0.format(I*t)})`]));
+},
+salaire(){
+  const a=num('s-a'),u=$('s-u').value,h=Math.max(.1,num('s-h')),w=Math.max(1,num('s-w'));
+  const f={hour:h*w,day:w*5,week:w,two:w/2,semi:24,month:12,year:1}[u];
+  const Y=a*f,H=Y/(h*w);
+  const toYear=u!=='year';
+  $('cap').textContent=toYear?T('Salaire annuel brut','Gross annual salary'):T('Taux horaire brut','Gross hourly rate');
+  $('out').textContent=toYear?m0.format(Y):m2.format(H);
+  const rows=[[T('Horaire','Hourly'),H],[T('Quotidien','Daily'),Y/(w*5)],[T('Hebdomadaire','Weekly'),Y/w],[T('Aux deux semaines','Every two weeks'),Y/w*2],[T('Deux fois par mois','Twice a month'),Y/24],[T('Mensuel','Monthly'),Y/12],[T('Annuel','Annual'),Y]];
+  $('tbl').innerHTML=rows.map(([l,v])=>`<tr><td>${l}</td><td class="n">${m2.format(v)}</td></tr>`).join('');
+},
+taxes(){
+  const a=num('t-a'),code=$('t-p').value,mode=$('t-m').value;
+  const [c,fr,en,g,hst,p,pl]=PROV.find(x=>x[0]===code);
+  const rate=g+hst+p,base=mode==='add'?a:a/(1+rate/100),total=base*(1+rate/100);
+  $('cap').textContent=mode==='add'?T('Prix avec taxes','Price with tax'):T('Prix avant taxes','Price before tax');
+  $('out').textContent=m2.format(mode==='add'?total:base);
+  const parts=[];
+  if(hst)parts.push([T('TVH','HST')+' '+pc(hst),base*hst/100]);
+  if(g)parts.push([T('TPS','GST')+' '+pc(g),base*g/100]);
+  if(p)parts.push([pl+' '+pc(p),base*p/100]);
+  $('tbl').innerHTML=[[T('Montant avant taxes','Amount before tax'),base],...parts,[T('Total des taxes','Total tax')+' ('+pc(rate)+')',total-base],[T('Total','Total'),total]].map(([l,v],k,arr)=>`<tr${k===arr.length-1?' style="font-weight:600"':''}><td>${l}</td><td class="n">${m2.format(v)}</td></tr>`).join('');
+},
+auto(){
+  const P=num('a-p'),D=num('a-d'),Tr=num('a-t'),r=num('a-r')/100,n=+$('a-n').value,f=+$('a-f').value;
+  const L=Math.max(0,P-D-Tr),i=effRate(r,f,12),N=Math.round(n/12*f),pay=payment(L,i,N);
+  $('cap').textContent={12:T('Paiement mensuel','Monthly payment'),26:T('Paiement aux deux semaines','Bi-weekly payment'),52:T('Paiement hebdomadaire','Weekly payment')}[f];
+  $('out').textContent=m2.format(pay||0);
+  $('stats').innerHTML=stat(m0.format(L),T('montant financé','amount financed'))+stat(m0.format(pay*N-L),T('intérêts payés','interest paid'))+stat(m0.format(pay*N+D+Tr),T('coût total du véhicule','total cost of the vehicle'));
+  const y=n/12,pts=[];let b=L;for(let k=0;k<=y;k++){pts.push(Math.max(0,b));for(let j=0;j<f;j++)b=b*(1+i)-pay}
+  area('fig',[{pts,fill:'var(--teal)'}],y);
+},
+celi(){
+  const A=num('c-a'),tn=Math.min(99,num('c-n'))/100,tr=Math.min(99,num('c-r'))/100,g=num('c-g')/100,y=Math.round(num('c-y'));
+  const grow=Math.pow(1+g,y),rrsp=A*grow*(1-tr),tfsa=A*(1-tn)*grow,d=Math.abs(rrsp-tfsa);
+  const win=Math.abs(rrsp-tfsa)<.5?'eq':rrsp>tfsa?'rrsp':'tfsa';
+  $('out').textContent=win==='eq'?T('Égalité','A tie'):win==='rrsp'?T('REER','RRSP'):T('CELI','TFSA');
+  $('msg').textContent=win==='eq'?T('Avec le même taux d’imposition aujourd’hui et au retrait, les deux comptes donnent le même résultat.','With the same tax rate now and at withdrawal, both accounts give the same result.'):T(`Avantage de ${m0.format(d)} après ${y} ans, une fois l’impôt payé.`,`Ahead by ${m0.format(d)} after ${y} years, once tax is paid.`);
+  const mx=Math.max(rrsp,tfsa,1);
+  $('rows').innerHTML=bars([[T('REER, après impôt au retrait','RRSP, after tax at withdrawal'),m0.format(rrsp),rrsp/mx*100],[T('CELI, retrait libre d’impôt','TFSA, tax-free withdrawal'),m0.format(tfsa),tfsa/mx*100]]);
+}};
+
+const k=document.body.dataset.calc,run=C[k];
+if(run){
+  const KEY='cf-'+k+(EN?'-en':'-fr');let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const tp=$('t-p');if(tp&&!tp.options.length){tp.innerHTML=PROV.map(p=>`<option value="${p[0]}">${EN?p[2]:p[1]}</option>`).join('');tp.value='ON'}
+  for(const el of document.querySelectorAll('form input,form select')){
+    if(saved[el.id]!=null)el.value=saved[el.id];
+    el.addEventListener('input',()=>{run();saved[el.id]=el.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
+  }
+  for(const f of document.querySelectorAll('form'))f.addEventListener('submit',e=>e.preventDefault());
+  run();
+}
+}
