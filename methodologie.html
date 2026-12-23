@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthodologie : formules et exemples · Calculs futés</title>
+<meta name="description" content="Les formules, les hypothèses, les limites et un exemple vérifiable pour chacune des neuf calculatrices financières de Calculs futés.">
+<link rel="canonical" href="https://calculefute25.github.io/calculs-futes/methodologie.html">
+<link rel="alternate" hreflang="fr-CA" href="https://calculefute25.github.io/calculs-futes/methodologie.html">
+<link rel="alternate" hreflang="en-CA" href="https://calculefute25.github.io/calculs-futes/en/methodology.html">
+<link rel="alternate" hreflang="x-default" href="https://calculefute25.github.io/calculs-futes/methodologie.html">
+<meta property="og:title" content="Méthodologie : formules et exemples · Calculs futés">
+<meta property="og:description" content="Les formules, les hypothèses, les limites et un exemple vérifiable pour chacune des neuf calculatrices financières de Calculs futés.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calculefute25.github.io/calculs-futes/methodologie.html">
+<meta property="og:image" content="https://calculefute25.github.io/calculs-futes/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5d63">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="calc.css">
+<script src="config.js" defer></script>
+<script>document.documentElement.classList.add('js')</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4682944392185718"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><a class="brand" href="./">Calculs futés</a><nav aria-label="Site"><a href="a-propos.html">À propos</a></nav></header>
+<nav class="menu" aria-label="Calculatrices"><div class="menu-row"><div class="menu-in"><a href="calculatrice-hypothecaire.html">Hypothèque</a><a href="calculatrice-capacite-emprunt.html">Capacité d’emprunt</a><a href="calculatrice-epargne.html">Épargne</a><a href="calculatrice-remboursement-dette.html">Dette</a><a href="calculatrice-budget.html">Budget</a><a href="calculatrice-salaire.html">Salaire</a><a href="calculatrice-taxes.html">Taxes</a><a href="calculatrice-pret-auto.html">Prêt auto</a><a href="celi-ou-reer.html">CELI ou REER</a><a href="./#guides">Guides</a><a href="lexique.html">Lexique</a></div><a class="lang" href="en/methodology.html" lang="en" hreflang="en" aria-label="English version"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg><span class="l">English</span><span class="s">EN</span></a></div></nav>
+<main class="band" id="contenu"><div class="wrap"><article class="prose"><h1>Méthodologie : comment nous calculons</h1>
+<p class="lede">La formule, les hypothèses et un exemple à refaire vous-même pour chacune des neuf calculatrices.</p>
+<p>Les exemples de cette page ont été calculés séparément du site, puis comparés au résultat affiché, le 23 décembre 2026. Chaque lien « Ouvrir cet exemple » remplit la calculatrice avec les mêmes montants.</p>
+<p>Un résultat vous semble faux ? <a href="contact.html">Écrivez-nous</a>.</p>
+
+<h2 id="hypotheque">Hypothèque</h2>
+<p><strong>Formule :</strong> paiement = prêt × i ÷ <span style="white-space:nowrap">(1 − (1 + i)<sup>−n</sup>)</span>, où n est le nombre de paiements. Au Canada, le taux fixe se compose habituellement deux fois par année. Le taux mensuel est donc i = (1 + taux ÷ 2)<sup>1/6</sup> − 1.</p>
+<p><strong>Exemple :</strong> 500 000 $, 20 % de mise de fonds, 4,79 %, 25 ans. Prêt de 400 000 $, donc <strong>2 278,83 $ par mois</strong>. <a href="calculatrice-hypothecaire.html?h-v=500000&amp;h-d=20&amp;h-du=%25&amp;h-r=4.79&amp;h-y=25&amp;h-yu=a&amp;h-f=12">Ouvrir cet exemple</a></p>
+<p><strong>Prime d’assurance :</strong> elle s’ajoute au prêt quand la mise de fonds est sous 20 %.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tableau des primes"><table><thead><tr><th scope="col">Mise de fonds</th><th scope="col" class="n">Prime</th></tr></thead><tbody><tr><td>20 % ou plus</td><td class="n">aucune</td></tr><tr><td>15 % à 19,99 %</td><td class="n">2,80 %</td></tr><tr><td>10 % à 14,99 %</td><td class="n">3,10 %</td></tr><tr><td>5 % à 9,99 %</td><td class="n">4,00 %</td></tr><tr><td>Amortissement de plus de 25 ans</td><td class="n">+ 0,20 point</td></tr></tbody></table></div>
+<p><strong>Mise de fonds minimale :</strong> 5 % des premiers 500 000 $, 10 % de la partie entre 500 000 $ et 1 500 000 $, et 20 % du prix à partir de 1 500 000 $.</p>
+<p><strong>Limites :</strong> le taux est supposé constant pendant toute la durée, alors qu’il change en général à chaque renouvellement. Les taxes foncières, les frais de notaire et l’assurance habitation ne sont pas compris.</p>
+<p class="src">Sources : <a href="https://laws-lois.justice.gc.ca/fra/lois/i-15/page-1.html" rel="noopener" target="_blank">Loi sur l’intérêt, article 6</a> · <a href="https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/premium-information-for-homeowner-and-small-rental-loans" rel="noopener" target="_blank">SCHL : primes (en anglais)</a></p>
+
+<h2 id="capacite">Capacité d’emprunt</h2>
+<p><strong>Formule :</strong> le logement ne doit pas dépasser 39 % du revenu brut (ABD), et le logement avec les autres dettes, 44 % (ATD). Le plus petit des deux budgets fixe le prêt maximal. Le calcul se fait au taux de qualification : le plus élevé entre votre taux + 2 % et 5,25 %.</p>
+<p><strong>Exemple :</strong> revenu de 100 000 $, autres dettes de 300 $ par mois, mise de fonds de 120 000 $, taux de 4,79 %, 25 ans, 3 600 $ de taxes foncières par année et 100 $ de chauffage par mois. Il reste 2 850 $ par mois pour l’hypothèque. À 6,79 %, cela permet un prêt d’environ 414 500 $, donc une propriété d’environ <strong>534 500 $</strong>. <a href="calculatrice-capacite-emprunt.html?k-i=100000&amp;k-d=300&amp;k-a=120000&amp;k-r=4.79&amp;k-y=25&amp;k-t=3600&amp;k-c=100&amp;k-f=0">Ouvrir cet exemple</a></p>
+<p><strong>Limites :</strong> le résultat est arrondi à la centaine de dollars. Chaque prêteur a ses propres critères et peut être plus strict. Ce n’est pas une préautorisation.</p>
+<p class="src">Sources : <a href="https://www.cmhc-schl.gc.ca/fr/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds" rel="noopener" target="_blank">SCHL : ABD et ATD</a> · <a href="https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages" rel="noopener" target="_blank">BSIF : taux admissible minimal (en anglais)</a></p>
+
+<h2 id="epargne">Épargne</h2>
+<p><strong>Formule :</strong> chaque mois, solde = solde × (1 + taux ÷ 12) + versement. Le versement est ajouté à la fin du mois.</p>
+<p><strong>Exemple :</strong> 0 $ au départ, 200 $ par mois, 5 %, 25 ans. Vous versez 60 000 $ et obtenez <strong>119 102 $</strong>. <a href="calculatrice-epargne.html?e-p=0&amp;e-c=200&amp;e-r=5&amp;e-y=25&amp;e-yu=a">Ouvrir cet exemple</a></p>
+<p><strong>Limites :</strong> un placement réel monte et descend. Les frais et l’impôt ne sont pas déduits.</p>
+
+<h2 id="dette">Remboursement de dette</h2>
+<p><strong>Formule :</strong> chaque mois, solde = solde + solde × taux ÷ 12 − paiement, jusqu’à zéro.</p>
+<p><strong>Exemple :</strong> 5 000 $ à 19,99 %, en payant 200 $ par mois. La dette est remboursée en <strong>33 mois</strong> (2 ans et 9 mois), avec <strong>1 521 $</strong> d’intérêts. <a href="calculatrice-remboursement-dette.html?d-b=5000&amp;d-i=0&amp;d-r=19.99&amp;d-m=200">Ouvrir cet exemple</a></p>
+<p><strong>Limites :</strong> le taux reste fixe et aucun achat ne s’ajoute. Une carte de crédit calcule souvent l’intérêt chaque jour ; l’écart est en général faible.</p>
+
+<h2 id="budget">Budget 50/30/20</h2>
+<p><strong>Formule :</strong> 50 % du revenu net pour les besoins, 30 % pour les envies et 20 % pour l’épargne et les dettes.</p>
+<p><strong>Exemple :</strong> pour 4 000 $ nets par mois, les cibles sont <strong>2 000 $, 1 200 $ et 800 $</strong>. <a href="calculatrice-budget.html?b-i=4000&amp;b-n=2000&amp;b-w=1200">Ouvrir cet exemple</a></p>
+<p><strong>Limites :</strong> c’est un repère, pas une règle officielle. Dans une ville où les loyers sont élevés, les besoins dépassent souvent 50 %.</p>
+
+<h2 id="salaire">Salaire horaire et annuel</h2>
+<p><strong>Formule :</strong> salaire annuel = taux horaire × heures par semaine × semaines payées.</p>
+<p><strong>Exemple :</strong> 25 $ × 37,5 heures × 52 semaines = <strong>48 750 $ par année</strong>. <a href="calculatrice-salaire.html?s-a=25&amp;s-u=hour&amp;s-h=37.5&amp;s-w=52">Ouvrir cet exemple</a></p>
+<p><strong>Limites :</strong> le montant est brut, avant l’impôt et les retenues sur la paie.</p>
+
+<h2 id="taxes">Taxes de vente</h2>
+<p><strong>Formule :</strong> total = prix × (1 + somme des taux). Pour retirer les taxes, on divise par le même nombre.</p>
+<p><strong>Exemple :</strong> 100 $ au Québec, avec 5 % de TPS et 9,975 % de TVQ, donnent <strong>114,98 $</strong>. <a href="calculatrice-taxes.html?t-a=100&amp;t-p=QC&amp;t-m=add">Ouvrir cet exemple</a></p>
+<p><strong>Limites :</strong> certains produits ne sont pas taxés, comme l’épicerie de base. Une caisse arrondit chaque taxe au cent, ce qui peut créer un écart d’un cent.</p>
+<p class="src">Source : <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/facturer-percevoir-quel-taux/calculatrice.html" rel="noopener" target="_blank">Agence du revenu du Canada : taux de TPS/TVH</a></p>
+
+<h2 id="auto">Prêt auto</h2>
+<p><strong>Formule :</strong> la même que pour l’hypothèque, mais avec un intérêt composé chaque mois : i = taux ÷ 12.</p>
+<p><strong>Exemple :</strong> véhicule de 30 000 $, mise de fonds de 5 000 $, 6,99 %, 60 mois. Vous payez <strong>494,91 $ par mois</strong> et 4 695 $ d’intérêts. <a href="calculatrice-pret-auto.html?a-p=30000&amp;a-d=5000&amp;a-du=%24&amp;a-t=0&amp;a-r=6.99&amp;a-n=60&amp;a-f=12">Ouvrir cet exemple</a></p>
+<p><strong>Limites :</strong> les frais du concessionnaire, l’assurance et l’entretien ne sont pas compris.</p>
+
+<h2 id="celi">CELI ou REER</h2>
+<p><strong>Formule :</strong> on compare le même revenu avant impôt. REER = montant × croissance × (1 − taux d’imposition au retrait). CELI = montant × (1 − taux d’imposition aujourd’hui) × croissance.</p>
+<p><strong>Exemple :</strong> 5 000 $ avant impôt, 30 % d’impôt aujourd’hui, 20 % au retrait, 5 % de rendement, 20 ans. Le REER donne <strong>10 613 $</strong> et le CELI <strong>9 287 $</strong>, après impôt. <a href="celi-ou-reer.html?c-a=5000&amp;c-n=30&amp;c-r=20&amp;c-g=5&amp;c-y=20">Ouvrir cet exemple</a></p>
+<p><strong>Limites :</strong> on suppose que le remboursement d’impôt du REER est aussi placé. L’effet sur les prestations, comme l’Allocation canadienne pour enfants, n’est pas compté.</p>
+
+<h2>Mises à jour et corrections</h2>
+<p>Quand une règle officielle change, la calculatrice et sa date de vérification sont mises à jour. Les erreurs confirmées sont corrigées sur le site. L’<a href="https://github.com/Calculefute25/calculs-futes/commits/main" rel="noopener" target="_blank">historique des modifications</a> est public.</p>
+<p>Ces résultats sont des estimations. Ils ne remplacent pas l’avis d’un professionnel ou de votre institution financière.</p></article></div></main>
+<footer class="band"><div class="wrap"><p><a href="calculatrice-hypothecaire.html">Hypothèque</a> · <a href="calculatrice-capacite-emprunt.html">Capacité d’emprunt</a> · <a href="calculatrice-epargne.html">Épargne</a> · <a href="calculatrice-remboursement-dette.html">Remboursement de dette</a> · <a href="calculatrice-budget.html">Budget 50/30/20</a> · <a href="calculatrice-salaire.html">Salaire horaire ↔ annuel</a> · <a href="calculatrice-taxes.html">Taxes de vente</a> · <a href="calculatrice-pret-auto.html">Prêt auto</a> · <a href="celi-ou-reer.html">CELI ou REER ?</a></p><p><a href="hypotheque-canada.html">Comment se calcule un paiement hypothécaire au Canada</a> · <a href="rembourser-carte-de-credit.html">Rembourser une carte de crédit plus vite</a> · <a href="regle-50-30-20.html">La règle 50/30/20 expliquée simplement</a></p><p><a href="a-propos.html">À propos</a> · <a href="contact.html">Contact</a> · <a href="methodologie.html">Méthodologie</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="lexique.html">Lexique</a></p><p>Calculs futés · Outils gratuits, sans compte. Vos saisies restent dans votre navigateur. Les résultats sont des estimations à titre informatif et ne constituent pas un conseil financier.</p></div></footer>
+<script>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches,els=document.querySelectorAll('.card,.tool,.prose>section,.prose>h2,.prose>p,.prose>details,.cta,.stats-strip>div,[data-soutien]');if(R||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('vu'))}else{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(e.classList.contains('card')?(i%4)*70:0)+'ms';io.observe(e)})}}</script>
+</body>
+</html>
