@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology: formulas and examples · Calculs futés</title>
+<meta name="description" content="The formulas, assumptions, limits and a verifiable example for each of the nine Calculs futés financial calculators.">
+<link rel="canonical" href="https://calculefute25.github.io/calculs-futes/en/methodology.html">
+<link rel="alternate" hreflang="fr-CA" href="https://calculefute25.github.io/calculs-futes/methodologie.html">
+<link rel="alternate" hreflang="en-CA" href="https://calculefute25.github.io/calculs-futes/en/methodology.html">
+<link rel="alternate" hreflang="x-default" href="https://calculefute25.github.io/calculs-futes/methodologie.html">
+<meta property="og:title" content="Methodology: formulas and examples · Calculs futés">
+<meta property="og:description" content="The formulas, assumptions, limits and a verifiable example for each of the nine Calculs futés financial calculators.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calculefute25.github.io/calculs-futes/en/methodology.html">
+<meta property="og:image" content="https://calculefute25.github.io/calculs-futes/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5d63">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../calc.css">
+<script src="../config.js" defer></script>
+<script>document.documentElement.classList.add('js')</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4682944392185718"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="top"><a class="brand" href="./">Calculs futés</a><nav aria-label="Site"><a href="about.html">About</a></nav></header>
+<nav class="menu" aria-label="Calculators"><div class="menu-row"><div class="menu-in"><a href="mortgage-calculator.html">Mortgage</a><a href="mortgage-affordability-calculator.html">Affordability</a><a href="savings-calculator.html">Savings</a><a href="debt-payoff-calculator.html">Debt</a><a href="budget-calculator.html">Budget</a><a href="hourly-to-salary-calculator.html">Salary</a><a href="sales-tax-calculator.html">Sales tax</a><a href="car-loan-calculator.html">Car loan</a><a href="tfsa-vs-rrsp-calculator.html">TFSA or RRSP</a><a href="./#guides">Guides</a><a href="glossary.html">Glossary</a></div><a class="lang" href="../methodologie.html" lang="fr" hreflang="fr" aria-label="Version française"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg><span class="l">Français</span><span class="s">FR</span></a></div></nav>
+<main class="band" id="contenu"><div class="wrap"><article class="prose"><h1>Methodology: how we calculate</h1>
+<p class="lede">The formula, the assumptions and an example you can redo yourself for each of the nine calculators.</p>
+<p>The examples on this page were calculated separately from the site, then compared with the displayed result, on December 23, 2026. Each “Open this example” link fills the calculator with the same amounts.</p>
+<p>Does a result look wrong? <a href="contact.html">Write to us</a>.</p>
+
+<h2 id="mortgage">Mortgage</h2>
+<p><strong>Formula:</strong> payment = loan × i ÷ <span style="white-space:nowrap">(1 − (1 + i)<sup>−n</sup>)</span>, where n is the number of payments. In Canada, a fixed rate is usually compounded twice a year. The monthly rate is therefore i = (1 + rate ÷ 2)<sup>1/6</sup> − 1.</p>
+<p><strong>Example:</strong> $500,000, 20% down, 4.79%, 25 years. The loan is $400,000, so <strong>$2,278.83 a month</strong>. <a href="mortgage-calculator.html?h-v=500000&amp;h-d=20&amp;h-du=%25&amp;h-r=4.79&amp;h-y=25&amp;h-yu=a&amp;h-f=12">Open this example</a></p>
+<p><strong>Insurance premium:</strong> it is added to the loan when the down payment is under 20%.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Premium table"><table><thead><tr><th scope="col">Down payment</th><th scope="col" class="n">Premium</th></tr></thead><tbody><tr><td>20% or more</td><td class="n">none</td></tr><tr><td>15% to 19.99%</td><td class="n">2.80%</td></tr><tr><td>10% to 14.99%</td><td class="n">3.10%</td></tr><tr><td>5% to 9.99%</td><td class="n">4.00%</td></tr><tr><td>Amortization over 25 years</td><td class="n">+ 0.20 points</td></tr></tbody></table></div>
+<p><strong>Minimum down payment:</strong> 5% of the first $500,000, 10% of the part between $500,000 and $1,500,000, and 20% of the price from $1,500,000.</p>
+<p><strong>Limits:</strong> the rate is assumed constant for the whole period, although it usually changes at each renewal. Property taxes, legal fees and home insurance are not included.</p>
+<p class="src">Sources: <a href="https://laws-lois.justice.gc.ca/eng/acts/I-15/page-1.html" rel="noopener" target="_blank">Interest Act, section 6</a> · <a href="https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/premium-information-for-homeowner-and-small-rental-loans" rel="noopener" target="_blank">CMHC: premiums</a></p>
+
+<h2 id="affordability">Affordability</h2>
+<p><strong>Formula:</strong> housing must not exceed 39% of gross income (GDS), and housing plus other debts, 44% (TDS). The smaller of the two budgets sets the maximum loan. The calculation uses the qualifying rate: the higher of your rate + 2% or 5.25%.</p>
+<p><strong>Example:</strong> income of $100,000, other debts of $300 a month, down payment of $120,000, rate of 4.79%, 25 years, $3,600 in property tax a year and $100 of heating a month. That leaves $2,850 a month for the mortgage. At 6.79%, this supports a loan of about $414,500, so a home of about <strong>$534,500</strong>. <a href="mortgage-affordability-calculator.html?k-i=100000&amp;k-d=300&amp;k-a=120000&amp;k-r=4.79&amp;k-y=25&amp;k-t=3600&amp;k-c=100&amp;k-f=0">Open this example</a></p>
+<p><strong>Limits:</strong> the result is rounded to the nearest hundred dollars. Each lender has its own criteria and may be stricter. This is not a pre-approval.</p>
+<p class="src">Sources: <a href="https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds" rel="noopener" target="_blank">CMHC: GDS and TDS</a> · <a href="https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages" rel="noopener" target="_blank">OSFI: minimum qualifying rate</a></p>
+
+<h2 id="savings">Savings</h2>
+<p><strong>Formula:</strong> each month, balance = balance × (1 + rate ÷ 12) + contribution. The contribution is added at the end of the month.</p>
+<p><strong>Example:</strong> $0 to start, $200 a month, 5%, 25 years. You pay in $60,000 and end up with <strong>$119,102</strong>. <a href="savings-calculator.html?e-p=0&amp;e-c=200&amp;e-r=5&amp;e-y=25&amp;e-yu=a">Open this example</a></p>
+<p><strong>Limits:</strong> a real investment goes up and down. Fees and tax are not deducted.</p>
+
+<h2 id="debt">Debt payoff</h2>
+<p><strong>Formula:</strong> each month, balance = balance + balance × rate ÷ 12 − payment, down to zero.</p>
+<p><strong>Example:</strong> $5,000 at 19.99%, paying $200 a month. The debt is paid off in <strong>33 months</strong> (2 years and 9 months), with <strong>$1,521</strong> in interest. <a href="debt-payoff-calculator.html?d-b=5000&amp;d-i=0&amp;d-r=19.99&amp;d-m=200">Open this example</a></p>
+<p><strong>Limits:</strong> the rate stays fixed and no purchase is added. A credit card often charges interest daily; the difference is usually small.</p>
+
+<h2 id="budget">50/30/20 budget</h2>
+<p><strong>Formula:</strong> 50% of take-home pay for needs, 30% for wants and 20% for savings and debt.</p>
+<p><strong>Example:</strong> for $4,000 of take-home pay a month, the targets are <strong>$2,000, $1,200 and $800</strong>. <a href="budget-calculator.html?b-i=4000&amp;b-n=2000&amp;b-w=1200">Open this example</a></p>
+<p><strong>Limits:</strong> this is a guideline, not an official rule. In a city with high rents, needs often exceed 50%.</p>
+
+<h2 id="salary">Hourly wage and salary</h2>
+<p><strong>Formula:</strong> annual salary = hourly rate × hours per week × paid weeks.</p>
+<p><strong>Example:</strong> $25 × 37.5 hours × 52 weeks = <strong>$48,750 a year</strong>. <a href="hourly-to-salary-calculator.html?s-a=25&amp;s-u=hour&amp;s-h=37.5&amp;s-w=52">Open this example</a></p>
+<p><strong>Limits:</strong> the amount is gross, before income tax and payroll deductions.</p>
+
+<h2 id="sales-tax">Sales tax</h2>
+<p><strong>Formula:</strong> total = price × (1 + sum of the rates). To remove tax, divide by the same number.</p>
+<p><strong>Example:</strong> $100 in Quebec, with 5% GST and 9.975% QST, comes to <strong>$114.98</strong>. <a href="sales-tax-calculator.html?t-a=100&amp;t-p=QC&amp;t-m=add">Open this example</a></p>
+<p><strong>Limits:</strong> some items are not taxed, such as basic groceries. A cash register rounds each tax to the cent, which can create a one-cent difference.</p>
+<p class="src">Source: <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html" rel="noopener" target="_blank">Canada Revenue Agency: GST/HST rates</a></p>
+
+<h2 id="car-loan">Car loan</h2>
+<p><strong>Formula:</strong> the same as for a mortgage, but with interest compounded monthly: i = rate ÷ 12.</p>
+<p><strong>Example:</strong> $30,000 vehicle, $5,000 down, 6.99%, 60 months. You pay <strong>$494.91 a month</strong> and $4,695 in interest. <a href="car-loan-calculator.html?a-p=30000&amp;a-d=5000&amp;a-du=%24&amp;a-t=0&amp;a-r=6.99&amp;a-n=60&amp;a-f=12">Open this example</a></p>
+<p><strong>Limits:</strong> dealer fees, insurance and maintenance are not included.</p>
+
+<h2 id="tfsa-rrsp">TFSA or RRSP</h2>
+<p><strong>Formula:</strong> we compare the same pre-tax income. RRSP = amount × growth × (1 − tax rate at withdrawal). TFSA = amount × (1 − tax rate today) × growth.</p>
+<p><strong>Example:</strong> $5,000 before tax, 30% tax today, 20% at withdrawal, 5% return, 20 years. The RRSP gives <strong>$10,613</strong> and the TFSA <strong>$9,287</strong>, after tax. <a href="tfsa-vs-rrsp-calculator.html?c-a=5000&amp;c-n=30&amp;c-r=20&amp;c-g=5&amp;c-y=20">Open this example</a></p>
+<p><strong>Limits:</strong> we assume the RRSP tax refund is also invested. The effect on benefits, such as the Canada Child Benefit, is not counted.</p>
+
+<h2>Updates and corrections</h2>
+<p>When an official rule changes, the calculator and its verification date are updated. Confirmed errors are corrected on the site. The <a href="https://github.com/Calculefute25/calculs-futes/commits/main" rel="noopener" target="_blank">change history</a> is public.</p>
+<p>These results are estimates. They do not replace advice from a professional or your financial institution.</p></article></div></main>
+<footer class="band"><div class="wrap"><p><a href="mortgage-calculator.html">Mortgage</a> · <a href="mortgage-affordability-calculator.html">Affordability</a> · <a href="savings-calculator.html">Savings</a> · <a href="debt-payoff-calculator.html">Debt payoff</a> · <a href="budget-calculator.html">50/30/20 budget</a> · <a href="hourly-to-salary-calculator.html">Hourly ↔ salary</a> · <a href="sales-tax-calculator.html">Sales tax</a> · <a href="car-loan-calculator.html">Car loan</a> · <a href="tfsa-vs-rrsp-calculator.html">TFSA or RRSP?</a></p><p><a href="mortgage-canada.html">How a mortgage payment is calculated in Canada</a> · <a href="pay-off-credit-card.html">Paying off a credit card faster</a> · <a href="50-30-20-rule.html">The 50/30/20 rule, simply explained</a></p><p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="methodology.html">Methodology</a> · <a href="privacy.html">Privacy</a> · <a href="glossary.html">Glossary</a></p><p>Calculs futés · Free tools, no account. Your entries stay in your browser. Results are estimates for information only and are not financial advice.</p></div></footer>
+<script>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches,els=document.querySelectorAll('.card,.tool,.prose>section,.prose>h2,.prose>p,.prose>details,.cta,.stats-strip>div,[data-soutien]');if(R||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('vu'))}else{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(e.classList.contains('card')?(i%4)*70:0)+'ms';io.observe(e)})}}</script>
+</body>
+</html>
