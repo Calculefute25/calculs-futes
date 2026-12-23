@@ -270,6 +270,12 @@ if(run0){
   const bar=document.createElement('div');bar.className='toolbar';
   bar.innerHTML=`<button type="button" data-a="share">${T('Partager ce calcul','Share this calculation')}</button><button type="button" data-a="print">${T('Imprimer / PDF','Print / PDF')}</button><button type="button" data-a="reset">${T('Réinitialiser','Reset')}</button>`+(cmp?`<button type="button" data-a="keep">${T('Mémoriser comme scénario A','Save as scenario A')}</button><button type="button" data-a="csv">${T('Tableau en CSV (Excel)','Table as CSV (Excel)')}</button>`:'')+`<span class="msg" role="status" aria-live="polite"></span>`;
   out.appendChild(bar);
+  /* Téléphone : rappel du résultat au-dessus du formulaire (affiché par calc.css) */
+  const frm=document.querySelector('.tool form'),mini=document.createElement('button');mini.type='button';mini.className='mini';
+  mini.innerHTML=`<span><span class="ml"></span><b></b></span><span class="det">${T('Voir le détail','See details')}</span>`;
+  const boxF=document.createElement('div');frm.before(boxF);boxF.append(mini,frm);
+  mini.addEventListener('click',()=>out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+  const drawMini=()=>{mini.querySelector('.ml').textContent=out.querySelector('.cap')?.textContent||'';mini.querySelector('b').textContent=outEl.textContent};
   let cmpBox=null;
   if(cmp){cmpBox=document.createElement('div');cmpBox.id='cmp';cmpBox.hidden=true;out.appendChild(cmpBox);
     const am=document.createElement('details');am.id='amort';am.innerHTML=`<summary>${T('Remboursement année par année : capital et intérêts cumulés','Year by year: cumulative principal and interest')}</summary><div class="scroll" tabindex="0" role="region" aria-label="${T('Tableau d’amortissement','Amortization table')}"><table><thead><tr><th scope="col">${T('Année','Year')}</th><th scope="col" class="n">${T('Capital de l’année','Principal that year')}</th><th scope="col" class="n">${T('Intérêts de l’année','Interest that year')}</th><th scope="col" class="n">${T('Capital cumulé','Total principal')}</th><th scope="col" class="n">${T('Intérêts cumulés','Total interest')}</th><th scope="col" class="n">${T('Solde','Balance')}</th></tr></thead><tbody></tbody></table></div>`;if(k==='hypotheque')am.open=true;out.appendChild(am)}
@@ -283,7 +289,7 @@ if(run0){
   /* Saisie : signale les caractères non numériques */
   const check=el=>{if(el.tagName!=='INPUT')return;const bad=!/^[\d\s  .,$%]*$/.test(el.value);el.setAttribute('aria-invalid',String(bad));el.closest('.in')?.classList.toggle('bad',bad)};
   let last=null,first=true;
-  const run=()=>{PLAIN='';run0();showAmort();drawCmp();if(hasPlain){plain.textContent=PLAIN;plain.hidden=!PLAIN}
+  const run=()=>{PLAIN='';run0();drawMini();showAmort();drawCmp();if(hasPlain){plain.textContent=PLAIN;plain.hidden=!PLAIN}
     if(outEl&&last!==null&&outEl.textContent!==last){outEl.classList.remove('flash');void outEl.offsetWidth;outEl.classList.add('flash')}
     if(outEl)last=outEl.textContent;
     if(first){first=false;const f=$('fig');if(f)f.classList.add('drawn')}};
