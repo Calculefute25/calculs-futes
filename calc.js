@@ -30,8 +30,13 @@ let PLAIN='';
 
 /* Graphique en aires cumulées : series=[{pts,fill,stroke}] ; un point par année */
 let ro=null,drawFn=null;
+/* Description du graphique pour les lecteurs d'écran */
+const figLab=(s,t)=>{s.dataset.l??=s.getAttribute('aria-label')||'';s.setAttribute('aria-label',s.dataset.l+(t?(EN?': ':'\u00a0: ')+t:''))};
+const noFig=()=>{const s=$('fig');drawFn=null;s.innerHTML='';figLab(s,T('aucune donnée à afficher','no data to show'))};
 function area(svgId,series,xMax){
   const s=$(svgId);if(!s)return;
+  {const p=series[series.length-1].pts,e=p.length-1,h=Math.floor(e/2);
+   figLab(s,[`${m0.format(p[0])} ${T('au début','at the start')}`,...(h?[`${m0.format(p[h])} ${EN?`after ${h} year${h>1?'s':''}`:`après ${h} an${h>1?'s':''}`}`]:[]),`${m0.format(p[e])} ${T('à la fin','at the end')}`].join(', '))}
   drawFn=()=>{
     const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
     const small=W<520,L=small?54:64,R=12,Tp=12,B=30;
@@ -80,7 +85,7 @@ const premRate=(ltv,long)=>ltv<=.8?0:(ltv<=.85?.028:ltv<=.9?.031:.04)+(long?.002
 const qualRate=r=>Math.max(r+.02,.0525);
 let MET=null,ROWS=null;/* indicateurs (comparaison) et lignes d'amortissement de la calculatrice courante */
 function showAmort(){const box=$('amort');if(!box||!ROWS)return;
-  box.querySelector('tbody').innerHTML=ROWS.map(([y,c,it,cc,ci,b])=>`<tr><td>${y}</td><td class="n">${m0.format(c)}</td><td class="n">${m0.format(it)}</td><td class="n"><b>${m0.format(cc)}</b></td><td class="n"><b>${m0.format(ci)}</b></td><td class="n">${m0.format(b)}</td></tr>`).join('')}
+  box.querySelector('tbody').innerHTML=ROWS.map(([y,c,it,cc,ci,b])=>`<tr><th scope="row">${y}</th><td class="n">${m0.format(c)}</td><td class="n">${m0.format(it)}</td><td class="n"><b>${m0.format(cc)}</b></td><td class="n"><b>${m0.format(ci)}</b></td><td class="n">${m0.format(b)}</td></tr>`).join('')}
 
 /* Taux de taxe de vente vérifiés auprès de l'ARC (canada.ca), décembre 2026 */
 const PROV=[
@@ -172,9 +177,9 @@ dette(){
   $('need').textContent=B?m2.format(need):'—';
   $('needlab').textContent=T(`par mois pour rembourser en ${dur(tg)}`,`per month to pay it off in ${dur(tg)}`);
   const lump=I0?stat(m0.format(I0),T('versement initial','upfront payment'))+stat(m0.format(B),T('solde après le versement','balance after the payment')):'';
-  if(!B){$('out').textContent=T('0 mois','0 months');$('stats').innerHTML=lump;$('fig').innerHTML='';PLAIN=B0?T('Votre versement initial rembourse toute la dette.','Your upfront payment clears the whole debt.'):T('Entrez le solde de la dette.','Enter the debt balance.');return}
+  if(!B){$('out').textContent=T('0 mois','0 months');$('stats').innerHTML=lump;noFig();PLAIN=B0?T('Votre versement initial rembourse toute la dette.','Your upfront payment clears the whole debt.'):T('Entrez le solde de la dette.','Enter the debt balance.');return}
   if(M<=B*i||!M){$('out').innerHTML=warn(T('jamais','never'));
-    $('stats').innerHTML=lump+stat(m2.format(B*i),T('intérêts chaque mois','interest each month'))+stat(m2.format(Math.max(1,B*i+1)),T('paiement minimum pour avancer','minimum payment to make progress'));$('fig').innerHTML='';
+    $('stats').innerHTML=lump+stat(m2.format(B*i),T('intérêts chaque mois','interest each month'))+stat(m2.format(Math.max(1,B*i+1)),T('paiement minimum pour avancer','minimum payment to make progress'));noFig();
     PLAIN=T(`À ${m2.format(M)} par mois, vous ne couvrez pas les intérêts (${m2.format(B*i)} par mois) : la dette ne baissera jamais. Il faudrait payer, par exemple, ${m2.format(need)} par mois pour en finir en ${dur(tg)}.`,`At ${m2.format(M)} a month, you don’t cover the interest (${m2.format(B*i)} a month): the debt will never go down. You would need to pay, for example, ${m2.format(need)} a month to be done in ${dur(tg)}.`);return}
   let b=B,m=0,int=0;const pts=[B];
   while(b>0.005&&m<1200){const it=b*i;int+=it;b=b+it-M;m++;if(m%12===0)pts.push(Math.max(0,b))}
@@ -202,7 +207,7 @@ salaire(){
   $('cap').textContent=toYear?T('Salaire annuel brut','Gross annual salary'):T('Taux horaire brut','Gross hourly rate');
   $('out').textContent=toYear?m0.format(Y):m2.format(H);
   const rows=[[T('Horaire','Hourly'),H],[T('Quotidien (5 jours par semaine)','Daily (5 days a week)'),Y/(w*5)],[T('Hebdomadaire','Weekly'),Y/w],[T('Aux deux semaines','Every two weeks'),Y/w*2],[T('Deux fois par mois','Twice a month'),Y/24],[T('Mensuel','Monthly'),Y/12],[T('Annuel','Annual'),Y]];
-  $('tbl').innerHTML=rows.map(([l,v])=>`<tr><td>${l}</td><td class="n">${m2.format(v)}</td></tr>`).join('');
+  $('tbl').innerHTML=rows.map(([l,v])=>`<tr><th scope="row">${l}</th><td class="n">${m2.format(v)}</td></tr>`).join('');
   PLAIN=T(`Pour ${nf.format(h)} heures par semaine et ${nf.format(w)} semaines payées, cela représente ${m0.format(Y)} par année, soit ${m2.format(H)} de l’heure et ${m0.format(Y/12)} par mois, avant impôts et retenues.`,
     `At ${nf.format(h)} hours a week and ${nf.format(w)} paid weeks, that is ${m0.format(Y)} a year, or ${m2.format(H)} an hour and ${m0.format(Y/12)} a month, before tax and deductions.`);
 },
@@ -216,7 +221,7 @@ taxes(){
   if(hst)parts.push([T('TVH','HST')+' '+pc(hst),base*hst/100]);
   if(g)parts.push([T('TPS','GST')+' '+pc(g),base*g/100]);
   if(p)parts.push([pl+' '+pc(p),base*p/100]);
-  $('tbl').innerHTML=[[T('Montant avant taxes','Amount before tax'),base],...parts,[T('Total des taxes','Total tax')+' ('+pc(rate)+')',total-base],[T('Total','Total'),total]].map(([l,v],k,arr)=>`<tr${k===arr.length-1?' style="font-weight:600"':''}><td>${l}</td><td class="n">${m2.format(v)}</td></tr>`).join('');
+  $('tbl').innerHTML=[[T('Montant avant taxes','Amount before tax'),base],...parts,[T('Total des taxes','Total tax')+' ('+pc(rate)+')',total-base],[T('Total','Total'),total]].map(([l,v],k,arr)=>`<tr${k===arr.length-1?' style="font-weight:600"':''}><th scope="row"${k===arr.length-1?' style="font-weight:600"':''}>${l}</th><td class="n">${m2.format(v)}</td></tr>`).join('');
   PLAIN=T(`${cap1(PREP[c]||'en '+fr)}, un achat de ${m2.format(base)} coûte ${m2.format(total)} avec les taxes (${pc(rate)}), dont ${m2.format(total-base)} de taxes.`,`In ${en}, a ${m2.format(base)} purchase costs ${m2.format(total)} with tax (${pc(rate)}), including ${m2.format(total-base)} in tax.`);
 },
 auto(){
@@ -262,9 +267,15 @@ if(run0){
   for(const d of document.querySelectorAll('details.opt'))if([...d.querySelectorAll('input,select')].some(el=>el.value!==defs[el.id]))d.open=true;
   const out=document.querySelector('.out'),outEl=$('out');
   /* Résumé en langage clair, annoncé par les lecteurs d'écran */
-  const plain=document.createElement('p');plain.className='plain';plain.id='plain';plain.setAttribute('aria-live','polite');
+  const plain=document.createElement('p');plain.className='plain';plain.id='plain';
   const hasPlain=!['budget','celi'].includes(k);
-  if(hasPlain)($('h-msg')||$('k-msg')||outEl).after(plain);else{const m=$('msg');if(m)m.setAttribute('aria-live','polite')}
+  if(hasPlain)($('h-msg')||$('k-msg')||outEl).after(plain);
+  /* Annonce vocale : une seule fois, quand la saisie s'arrête */
+  const live=document.createElement('div');live.className='sr';live.setAttribute('role','status');out.after(live);
+  const announce=()=>{clearTimeout(announce.t);announce.t=setTimeout(()=>{
+    const t=[...document.querySelectorAll('.err,#h-msg .warn')].map(e=>e.textContent);
+    t.push(hasPlain?PLAIN:`${out.querySelector('.cap')?.textContent||''} ${outEl.textContent}. ${$('msg')?.textContent||''}`);live.textContent=t.join(' ')},900)};
+  for(const t of document.querySelectorAll('.tool .scroll')){t.tabIndex=0;t.setAttribute('role','region');t.setAttribute('aria-label',T('Tableau des résultats','Results table'))}
   /* Barre d'outils : partager, imprimer, réinitialiser (+ comparer et exporter pour l'hypothèque et le prêt auto) */
   const cmp=k==='hypotheque'||k==='auto';
   const bar=document.createElement('div');bar.className='toolbar';
@@ -279,17 +290,21 @@ if(run0){
   let cmpBox=null;
   if(cmp){cmpBox=document.createElement('div');cmpBox.id='cmp';cmpBox.hidden=true;out.appendChild(cmpBox);
     const am=document.createElement('details');am.id='amort';am.innerHTML=`<summary>${T('Remboursement année par année : capital et intérêts cumulés','Year by year: cumulative principal and interest')}</summary><div class="scroll" tabindex="0" role="region" aria-label="${T('Tableau d’amortissement','Amortization table')}"><table><thead><tr><th scope="col">${T('Année','Year')}</th><th scope="col" class="n">${T('Capital de l’année','Principal that year')}</th><th scope="col" class="n">${T('Intérêts de l’année','Interest that year')}</th><th scope="col" class="n">${T('Capital cumulé','Total principal')}</th><th scope="col" class="n">${T('Intérêts cumulés','Total interest')}</th><th scope="col" class="n">${T('Solde','Balance')}</th></tr></thead><tbody></tbody></table></div>`;if(k==='hypotheque')am.open=true;out.appendChild(am)}
-  const say=t=>{const m=bar.querySelector('.msg');m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>m.textContent='',4000)};
+  const say=t=>{const m=bar.querySelector('.msg');m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>m.textContent='',8000)};
   const label=el=>(document.querySelector(`label[for="${el.id}"]`)?.textContent||el.getAttribute('aria-label')||el.id).trim();
   const showVal=el=>{if(el.tagName==='SELECT')return el.options[el.selectedIndex]?.text;const nx=el.nextElementSibling,v=nf.format(parseNum(el.value));return v+(nx?.tagName==='SPAN'?' '+nx.textContent:nx?.classList.contains('u')?' '+nx.options[nx.selectedIndex].text:'')};
   function drawCmp(){if(!cmpBox)return;if(!A||!MET){cmpBox.hidden=true;return}
     cmpBox.hidden=false;
-    const rows=MET.map(([l,v,f],j)=>{const a=A.met[j]?.[1]??0,d=v-a;return `<tr><td>${l}</td><td class="n">${f.format(a)}</td><td class="n">${f.format(v)}</td><td class="n ${d>0.5?'up':d<-0.5?'down':''}">${d>0?'+':''}${f.format(d)}</td></tr>`}).join('');
-    cmpBox.innerHTML=`<h3>${T('Comparaison','Comparison')}</h3><p class="cap">${T('Scénario A','Scenario A')} : ${A.desc}</p><div class="scroll"><table><thead><tr><th></th><th scope="col" class="n">${T('Scénario A','Scenario A')}</th><th scope="col" class="n">${T('Actuel','Current')}</th><th scope="col" class="n">${T('Écart','Difference')}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="cap">${T('Modifiez les champs pour comparer avec le scénario A.','Change the fields to compare with scenario A.')} <button type="button" class="link" data-a="clear">${T('Effacer le scénario A','Clear scenario A')}</button></p>`}
+    const rows=MET.map(([l,v,f],j)=>{const a=A.met[j]?.[1]??0,d=v-a;return `<tr><th scope="row">${l}</th><td class="n">${f.format(a)}</td><td class="n">${f.format(v)}</td><td class="n ${d>0.5?'up':d<-0.5?'down':''}">${d>0?'+':''}${f.format(d)}</td></tr>`}).join('');
+    cmpBox.innerHTML=`<h2>${T('Comparaison','Comparison')}</h2><p class="cap">${T('Scénario A','Scenario A')} : ${A.desc}</p><div class="scroll" tabindex="0" role="region" aria-label="${T('Tableau de comparaison','Comparison table')}"><table><thead><tr><td></td><th scope="col" class="n">${T('Scénario A','Scenario A')}</th><th scope="col" class="n">${T('Actuel','Current')}</th><th scope="col" class="n">${T('Écart','Difference')}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="cap">${T('Modifiez les champs pour comparer avec le scénario A.','Change the fields to compare with scenario A.')} <button type="button" class="link" data-a="clear">${T('Effacer le scénario A','Clear scenario A')}</button></p>`}
   /* Saisie : signale les caractères non numériques */
-  const check=el=>{if(el.tagName!=='INPUT')return;const bad=!/^[\d\s  .,$%]*$/.test(el.value);el.setAttribute('aria-invalid',String(bad));el.closest('.in')?.classList.toggle('bad',bad)};
+  const check=el=>{if(el.tagName!=='INPUT')return;const bad=!/^[\d\s  .,$%]*$/.test(el.value);el.setAttribute('aria-invalid',String(bad));el.closest('.in')?.classList.toggle('bad',bad);
+    const id=el.id+'-err';let p=$(id);
+    if(bad&&!p){p=document.createElement('p');p.className='err';p.id=id;p.textContent=T('Entrez seulement des chiffres, par exemple 1500 ou 4,79.','Enter numbers only, for example 1500 or 4.79.');el.closest('.in').after(p);el.setAttribute('aria-describedby',((el.getAttribute('aria-describedby')||'')+' '+id).trim())}
+    else if(!bad&&p){p.remove();el.setAttribute('aria-describedby',(el.getAttribute('aria-describedby')||'').replace(id,'').trim())}};
+  for(const u of document.querySelectorAll('select.u')){const l=u.closest('.fld')?.querySelector('label');if(l)u.setAttribute('aria-label',T('Unité\u00a0: ','Unit: ')+l.textContent)}
   let last=null,first=true;
-  const run=()=>{PLAIN='';run0();drawMini();showAmort();drawCmp();if(hasPlain){plain.textContent=PLAIN;plain.hidden=!PLAIN}
+  const run=()=>{if(!first)announce();PLAIN='';run0();drawMini();showAmort();drawCmp();if(hasPlain){plain.textContent=PLAIN;plain.hidden=!PLAIN}
     if(outEl&&last!==null&&outEl.textContent!==last){outEl.classList.remove('flash');void outEl.offsetWidth;outEl.classList.add('flash')}
     if(outEl)last=outEl.textContent;
     if(first){first=false;const f=$('fig');if(f)f.classList.add('drawn')}};
@@ -303,7 +318,7 @@ if(run0){
     if(a==='print'){try{window.print()}catch(err){}}
     if(a==='csv')csv();
     if(a==='reset'){for(const el of fields){el.value=defs[el.id];check(el)}saved={};store(KEY,null);history.replaceState(null,'',location.pathname);run();say(T('Valeurs par défaut rétablies.','Defaults restored.'))}
-    if(a==='keep'){A={met:MET.map(r=>[r[0],r[1]]),desc:fields.filter(el=>!el.classList.contains('u')).map(el=>`${label(el)} ${showVal(el)}`).join(' · ')};store(KA,A);drawCmp();say(T('Scénario A mémorisé : modifiez les champs pour comparer.','Scenario A saved: change the fields to compare.'));cmpBox.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    if(a==='keep'){A={met:MET.map(r=>[r[0],r[1]]),desc:fields.filter(el=>!el.classList.contains('u')).map(el=>`${label(el)} ${showVal(el)}`).join(' · ')};store(KA,A);drawCmp();say(T('Scénario A mémorisé : modifiez les champs pour comparer.','Scenario A saved: change the fields to compare.'));cmpBox.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
     if(a==='clear'){A=null;store(KA,null);drawCmp()}});
   for(const el of fields){
     el.addEventListener('input',()=>{check(el);run();saved[el.id]=el.value;store(KEY,saved)});
@@ -313,6 +328,7 @@ if(run0){
   }
   for(const f of document.querySelectorAll('form'))f.addEventListener('submit',e=>e.preventDefault());
   addEventListener('beforeprint',()=>{const d=$('amort');if(d)d.open=true});
+  for(const el of fields)check(el);
   run();
 }
 }
