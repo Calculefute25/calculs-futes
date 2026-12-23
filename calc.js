@@ -75,7 +75,7 @@ const pl=(n,fr,en)=>EN?`${n} ${en}${n>1?'s':''}`:`${n} ${fr}`;
 const down=(id,base)=>{const v=num(id),u=$(id+'u');return Math.min(base,u&&u.value==='%'?base*Math.min(100,v)/100:v)};
 /* Mise de fonds minimale au Canada et prime d'assurance SCHL (barème des propriétaires-occupants) */
 const minDown=V=>V<=5e5?V*.05:V<1.5e6?25000+(V-5e5)*.1:V*.2;
-const premRate=ltv=>ltv<=.8?0:ltv<=.85?.028:ltv<=.9?.031:.04;
+const premRate=(ltv,long)=>ltv<=.8?0:(ltv<=.85?.028:ltv<=.9?.031:.04)+(long?.002:0);/* long : amortissement de plus de 25 ans, majoration SCHL de 0,20 point */
 /* Test de résistance du BSIF : le plus élevé entre taux + 2 % et 5,25 % */
 const qualRate=r=>Math.max(r+.02,.0525);
 let MET=null,ROWS=null;/* indicateurs (comparaison) et lignes d'amortissement de la calculatrice courante */
@@ -100,7 +100,7 @@ hypotheque(){
   const Mraw=rawMonths('h-y'),M=Math.min(480,Math.max(1,Math.round(Mraw)));
   const fv=$('h-f').value,f=parseInt(fv,10)||12,acc=/a$/.test(fv),tm=Math.min(+$('h-t').value*12,M);
   const X=num('h-x'),LS=num('h-l');
-  const mn=minDown(V),ok=D+0.5>=mn,pr=ok&&V<1.5e6&&V>0?premRate(base/V):0,prem=base*pr,P=base+prem,dp=V?D/V*100:0;
+  const mn=minDown(V),ok=D+0.5>=mn,pr=ok&&V<1.5e6&&V>0?premRate(base/V,M>300):0,prem=base*pr,P=base+prem,dp=V?D/V*100:0;
   const i=effRate(r,f,2),n=Math.max(1,Math.round(M/12*f));
   const regular=payment(P,i,n);
   const pay=acc?payment(P,effRate(r,12,2),M)/(f===26?2:4):regular;
@@ -141,9 +141,9 @@ capacite(){
   if(!I||maxPI<=0){$('out').textContent='—';$('k-msg').innerHTML=warn(T('Avec ces montants, les frais de logement et les dettes dépassent déjà les limites des prêteurs.','With these amounts, housing costs and debts already exceed lenders’ limits.'));$('stats').innerHTML='';$('rows').innerHTML='';
     PLAIN=I?T('Réduire vos autres dettes ou augmenter le revenu du ménage permettrait de vous qualifier.','Lowering your other debts or raising household income would help you qualify.'):T('Entrez le revenu brut annuel du ménage.','Enter the household gross annual income.');return}
   const Lq=maxPI*(1-Math.pow(1+qi,-n))/qi;
-  const feas=p=>{if(p<=D)return true;if(D+.5<minDown(p))return'down';const base=p-D,ins=D/p<.2;if(ins&&(p>=1.5e6||Y>30))return'down';const L=ins?base*(1+premRate(base/p)):base;return L<=Lq?true:'income'};
+  const feas=p=>{if(p<=D)return true;if(D+.5<minDown(p))return'down';const base=p-D,ins=D/p<.2;if(ins&&(p>=1.5e6||Y>30))return'down';const L=ins?base*(1+premRate(base/p,Y>25)):base;return L<=Lq?true:'income'};
   let p=D;for(let x=D,stop=D+Lq*1.05+100;x<=stop;x+=100)if(feas(x)===true)p=x;
-  const why=feas(p+100),base=p-D,ins=p>0&&D<.2*p,pr=ins?premRate(base/p):0,L=base*(1+pr),pay=payment(L,effRate(r,12,2),n);
+  const why=feas(p+100),base=p-D,ins=p>0&&D<.2*p,pr=ins?premRate(base/p,Y>25):0,L=base*(1+pr),pay=payment(L,effRate(r,12,2),n);
   const gds=Im?(payment(L,qi,n)+hc)/Im*100:0,tds=gds+(Im?Dt/Im*100:0);
   $('out').textContent=m0.format(p);
   const lim=why==='down'?T('Votre mise de fonds fixe la limite : le minimum exigé augmente avec le prix.','Your down payment sets the limit: the required minimum rises with the price.')
