@@ -184,6 +184,19 @@ a[target=_blank]:lang(en)::after{content:"↗" / " (new tab)"}
 /* Tableaux de salaire : tiennent dans l'écran, sans défilement horizontal */
 @media(max-width:599px){.prose .rate{display:table;overflow:visible;font-size:13px}.rate td,.rate thead th+th{white-space:normal}.rate th,.rate td{padding:7px 4px}}
 
+/* --- Une seule ligne de départ : logo, menu, titre et contenu --- */
+.top{padding-inline:max(5vw,16px,(100% - 1240px)/2)}
+.hero-in,.hero-s .wrap,.stats-strip .wrap,.neuf .wrap{max-width:calc(1240px + 2*max(5vw,16px));box-sizing:border-box}
+.menu-row .menu-in{margin-left:-13px}.menu a.lang{margin-right:-12px;clip-path:inset(0 0 0 -24px)}
+/* Accueil : nouveaux guides sous le grand titre */
+.neuf{border-bottom:1px solid var(--rule)}.neuf .wrap{padding:20px max(5vw,16px) 24px}
+.neuf h2{font-size:21px;margin:0 0 12px}.neuf ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.neuf a{display:grid;gap:2px;align-content:start;height:100%;padding:12px 16px;border:1px solid var(--rule);border-left:4px solid #ffd166;border-radius:8px;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.neuf a:hover{border-color:var(--teal);box-shadow:0 8px 20px rgba(11,93,99,.12)}.neuf b{font-weight:600;color:var(--teal)}.neuf span{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.neuf ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.neuf ul{gap:8px}.neuf a{padding:10px 12px}}
+@media print{.neuf{display:none}}
+
 /* --- Structure : bouton Menu, chemin, accueil par besoin --- */
 .menu-b,.menu-p{display:none}
 @media(max-width:820px){
