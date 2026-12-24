@@ -161,7 +161,9 @@ capacite(){
     `With an income of ${m0.format(I)} a year and ${m0.format(D)} down, you could aim for a home of about ${m0.format(p)}. The mortgage would be ${m0.format(L)}, with a payment of about ${m2.format(pay)} a month at ${pc(r*100)}. Lenders will check that you could pay at ${pc(q*100)}.`);
 },
 epargne(){
-  const P=num('e-p'),Cm=num('e-c'),r=num('e-r')/100,M=months('e-y'),i=r/12,inf=num('e-i')/100;
+  /* Limites : 100 ans et 100 % par année, pour éviter un résultat infini */
+  const Mr=months('e-y'),rr=num('e-r')/100,over=Mr>1200||rr>1;
+  const P=num('e-p'),Cm=num('e-c'),r=Math.min(1,rr),M=Math.min(1200,Mr),i=r/12,inf=num('e-i')/100;
   let v=P,dep=P;const pv=[P],pd=[P];
   for(let m=1;m<=M;m++){v=v*(1+i)+Cm;dep+=Cm;if(m%12===0||m===M){pv.push(v);pd.push(dep)}}
   const y=pv.length-1,real=v/Math.pow(1+inf,M/12);
@@ -170,6 +172,7 @@ epargne(){
   area('fig',[{pts:pd,fill:'var(--soft)',stroke:'var(--teal)'},{pts:pv,fill:'var(--teal)'}],y);
   PLAIN=T(`En plaçant ${m0.format(P)} aujourd’hui puis ${m0.format(Cm)} chaque mois pendant ${dur(M)} à ${pc(r*100)} par année, vous aurez environ ${m0.format(v)}. De ce montant, ${m0.format(dep)} vient de vous et ${m0.format(v-dep)} des intérêts.${inf?` Avec ${pc(inf*100)} d’inflation, cela équivaut à ${m0.format(real)} d’aujourd’hui.`:''}`,
     `Investing ${m0.format(P)} today and then ${m0.format(Cm)} every month for ${dur(M)} at ${pc(r*100)} a year, you will have about ${m0.format(v)}. Of that, ${m0.format(dep)} comes from you and ${m0.format(v-dep)} from interest.${inf?` With ${pc(inf*100)} inflation, that is worth ${m0.format(real)} in today’s money.`:''}`);
+  if(over)PLAIN+=T(' Le calcul est limité à 100 ans et à 100 % par année.',' The calculation is capped at 100 years and 100% a year.');
 },
 dette(){
   const B0=num('d-b'),I0=Math.min(B0,num('d-i')),B=B0-I0,i=num('d-r')/100/12,M=num('d-m'),tg=Math.max(1,Math.round(num('d-t')));
@@ -239,11 +242,12 @@ auto(){
        `You finance ${m0.format(L)} and will pay ${m2.format(pay)} ${FREQW[f]} for ${dur(n)}. Interest will cost ${m0.format(pay*N-L)}; the vehicle will cost you ${m0.format(pay*N+D+Tr)} in total.${nr>120?' The term is capped at 120 months.':''}`);
 },
 celi(){
-  const A=num('c-a'),tn=Math.min(99,num('c-n'))/100,tr=Math.min(99,num('c-r'))/100,g=num('c-g')/100,y=Math.round(num('c-y'));
+  const A=num('c-a'),tn=Math.min(99,num('c-n'))/100,tr=Math.min(99,num('c-r'))/100,gr=num('c-g')/100,yr=Math.round(num('c-y')),g=Math.min(1,gr),y=Math.min(100,yr);
   const grow=Math.pow(1+g,y),rrsp=A*grow*(1-tr),tfsa=A*(1-tn)*grow,d=Math.abs(rrsp-tfsa);
   const win=Math.abs(rrsp-tfsa)<.5?'eq':rrsp>tfsa?'rrsp':'tfsa';
   $('out').textContent=win==='eq'?T('Égalité','A tie'):win==='rrsp'?T('REER','RRSP'):T('CELI','TFSA');
   $('msg').textContent=win==='eq'?T('Avec le même taux d’imposition aujourd’hui et au retrait, les deux comptes donnent le même résultat.','With the same tax rate now and at withdrawal, both accounts give the same result.'):T(`Avantage de ${m0.format(d)} après ${y} ans, une fois l’impôt payé.`,`Ahead by ${m0.format(d)} after ${y} years, once tax is paid.`);
+  if(yr>100||gr>1)$('msg').textContent+=T(' Le calcul est limité à 100 ans et à 100 % par année.',' The calculation is capped at 100 years and 100% a year.');
   const mx=Math.max(rrsp,tfsa,1);
   $('rows').innerHTML=bars([[T('REER, après impôt au retrait','RRSP, after tax at withdrawal'),m0.format(rrsp),rrsp/mx*100],[T('CELI, retrait libre d’impôt','TFSA, tax-free withdrawal'),m0.format(tfsa),tfsa/mx*100]]);
 }};
